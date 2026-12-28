@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NIMCET 2027 • Syllabus Tracker</title>
+  <!-- Mobile / PWA standalone app meta tags -->
+  <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NIMCET Tracker" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='44' y2='44' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='44' rx='13' fill='url(%23g)'/%3E%3Cpath d='M29 14H15.5L23.5 22L15.5 30H29' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='31.5' cy='12.5' r='2.2' fill='%23a5f3fc'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='180' y2='180' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='48' fill='url(%23g)'/%3E%3Cpath d='M118 57H63L96 90L63 123H118' stroke='%23ffffff' stroke-width='13' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='129' cy='51' r='9' fill='%23a5f3fc'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16), transparent 36%),
+                     radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.14), transparent 34%),
+                     radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 40%),
+                     #090d16;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-elevated: rgba(30, 41, 59, 0.72);
+      --surface-hover: rgba(51, 65, 85, 0.55);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(99, 102, 241, 0.28);
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --info: #38bdf8;
+      --info-bg: rgba(56, 189, 248, 0.14);
+      --purple: #818cf8;
+      --purple-bg: rgba(129, 140, 248, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --shadow-lg: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 8px 24px -10px rgba(0, 0, 0, 0.4);
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="light"] {
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.10), transparent 38%),
+                     radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.10), transparent 36%),
+                     #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-elevated: rgba(241, 245, 249, 0.92);
+      --surface-hover: rgba(226, 232, 240, 0.85);
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #334155;
+      --accent: #4f46e5;
+      --accent-2: #0891b2;
+      --accent-glow: rgba(79, 70, 229, 0.20);
+      --success: #059669;
+      --success-bg: rgba(5, 150, 105, 0.12);
+      --info: #0284c7;
+      --info-bg: rgba(2, 132, 199, 0.12);
+      --purple: #4f46e5;
+      --purple-bg: rgba(79, 70, 229, 0.12);
+      --warning: #d97706;
+      --warning-bg: rgba(217, 119, 6, 0.12);
+      --danger: #e11d48;
+      --danger-bg: rgba(225, 29, 72, 0.12);
+      --shadow-lg: 0 20px 45px -18px rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 8px 20px -12px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 8px 18px var(--accent-glow));
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Glass Panels */
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hero Dashboard */
+    .hero {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--surface-elevated);
+      stroke-width: 10;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGradient);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .ring-percent {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .ring-label {
+      margin-top: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-count {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-count span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .left-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--info-bg);
+      color: var(--info);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .linear-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .linear-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pace-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .pace-input {
+      width: 56px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .pace-input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green { background: var(--success); }
+    .dot-cyan { background: var(--info); }
+    .dot-purple { background: var(--purple); }
+
+    /* Controls / Filter Bar */
+    .controls {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      font-size: 0.88rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .status-select {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px var(--accent-glow);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(244, 63, 94, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.22);
+      color: var(--danger);
+    }
+
+    .controls-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .results-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Topic List & Cards */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .topic-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .topic-card.is-complete {
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topic-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .topic-num {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topic-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .topic-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge-maths { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; }
+    .badge-computer { background: rgba(6, 182, 212, 0.16); color: #67e8f9; }
+    .badge-reasoning { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .badge-english { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .badge-mixed { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .badge-gap { background: var(--warning-bg); color: var(--warning); border: 1px dashed rgba(245, 158, 11, 0.35); }
+
+    [data-theme="light"] .badge-maths { color: #4338ca; }
+    [data-theme="light"] .badge-computer { color: #0e7490; }
+    [data-theme="light"] .badge-reasoning { color: #047857; }
+    [data-theme="light"] .badge-english { color: #b45309; }
+    [data-theme="light"] .badge-mixed { color: #be123c; }
+
+    /* Topic Right Actions (Counter + Edit) */
+    .topic-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cnt-group {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+
+    .cnt-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .cnt-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    .cnt-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .cnt-display {
+      padding: 0 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .tbd-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(245, 158, 11, 0.5);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tbd-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .icon-btn.delete-btn:hover {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* Card progress strip */
+    .card-progress {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+
+    .card-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .topic-card.is-complete .card-progress-fill {
+      background: var(--success);
+    }
+
+    /* 3-Stage Mastery Pills */
+    .stages-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stages {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .stage-pill svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      opacity: 0.45;
+    }
+
+    .stage-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .stage-pill.active-lecture {
+      background: var(--purple-bg);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: var(--purple);
+    }
+
+    .stage-pill.active-formula {
+      background: var(--info-bg);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--info);
+    }
+
+    .stage-pill.active-pattern {
+      background: var(--success-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--success);
+    }
+
+    .stage-pill.active-lecture svg,
+    .stage-pill.active-formula svg,
+    .stage-pill.active-pattern svg {
+      opacity: 1;
+    }
+
+    /* Note Toggle & Drawer */
+    .note-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .note-toggle-btn:hover,
+    .note-toggle-btn.has-note {
+      border-color: var(--border-strong);
+      color: var(--text-soft);
+      background: var(--surface-elevated);
+    }
+
+    .note-toggle-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .note-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-drawer.open {
+      display: flex;
+    }
+
+    .note-drawer label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer Bar */
+    .footer-bar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .modal p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .field input,
+    .field select {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .hero-top {
+        justify-content: center;
+      }
+      .pace-bar {
+        justify-content: center;
+        margin: 0 auto;
+      }
+      .stat-row {
+        justify-content: center;
+      }
+      .stages-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <!-- Custom geometric SVG emblem -->
+        <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="logoGloss" x1="22" y1="0" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="13" fill="url(#logoGrad)" />
+          <rect x="1" y="1" width="42" height="20" rx="12" fill="url(#logoGloss)" />
+          <path d="M29 14H15.5L23.5 22L15.5 30H29" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="31.5" cy="12.5" r="2.2" fill="#a5f3fc" />
+        </svg>
+        <div class="brand-text">
+          <h1>NIMCET 2027 &bull; Syllabus Tracker</h1>
+          <span id="brandSubtitle">Offline-First Class &amp; Pattern Mastery &bull; 50 Topics</span>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">&#9728;&#65039;</span>
+        <span id="themeLabel">Light Mode</span>
+      </button>
+    </header>
+
+    <!-- Hero Progress Dashboard -->
+    <section class="panel hero" aria-label="Overall progress">
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="50" />
+          <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+        </svg>
+        <div class="ring-center">
+          <div id="heroPercent" class="ring-percent">0%</div>
+          <div class="ring-label">Completed</div>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-top">
+          <div class="hero-count">
+            <strong id="completedClasses">0 / 131</strong><span>Classes</span>
+          </div>
+          <div id="classesLeftBadge" class="left-pill">131 classes left</div>
+        </div>
+
+        <div class="linear-track">
+          <div id="linearBarFill" class="linear-fill"></div>
+        </div>
+
+        <div class="pace-bar">
+          <span>Pace:</span>
+          <input id="paceInput" class="pace-input" type="number" min="1" max="20" value="2" aria-label="Classes per day" />
+          <span>classes/day &rarr; <strong id="etaText">Est. Completion: ~66 days</strong> <span id="etaDate" style="color:var(--text-muted)"></span></span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-pill"><span class="dot dot-green"></span> Mastered: <strong id="statMastered">0 / 50</strong></div>
+          <div class="stat-pill"><span class="dot dot-cyan"></span> Patterns: <strong id="statPatterns">0 / 50</strong></div>
+          <div class="stat-pill"><span class="dot dot-purple"></span> Lectures: <strong id="statLectures">0 / 50</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="panel controls" aria-label="Filter topics">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search topics (e.g. Calculus, Matrix, Logic Gates)..." />
+        </div>
+
+        <select id="statusFilter" class="status-select" aria-label="Filter by status">
+          <option value="all">Status: All</option>
+          <option value="pending">Status: Pending</option>
+          <option value="in-progress">Status: In Progress</option>
+          <option value="completed">Status: Lecture Done</option>
+          <option value="mastered">Status: Mastered (3/3)</option>
+          <option value="tbd">Status: TBD Classes</option>
+        </select>
+
+        <button id="openAddModalBtn" class="btn-primary" type="button">+ Add Topic</button>
+      </div>
+
+      <div class="controls-bottom">
+        <div id="categoryChips" class="chip-row">
+          <button class="chip active" data-cat="All" type="button">All</button>
+          <button class="chip" data-cat="Maths" type="button">Maths</button>
+          <button class="chip" data-cat="Computer" type="button">Computer</button>
+          <button class="chip" data-cat="Reasoning" type="button">Reasoning</button>
+          <button class="chip" data-cat="English" type="button">English</button>
+          <button class="chip" data-cat="Mixed / Test" type="button">Mixed / Test</button>
+        </div>
+        <span id="resultsCount" class="results-count">Showing 50 of 50 topics</span>
+      </div>
+    </section>
+
+    <!-- Topics List -->
+    <main id="topicList" class="topic-list"></main>
+
+    <!-- Footer Backup Bar -->
+    <footer class="panel footer-bar">
+      <span>Auto-saved locally in your browser &bull; Revised NIMCET syllabus (Vectors excluded)</span>
+      <div class="footer-actions">
+        <button id="exportBtn" class="btn-ghost" type="button">Export JSON</button>
+        <button id="importBtn" class="btn-ghost" type="button">Import JSON</button>
+        <input id="importFile" type="file" accept=".json,application/json" style="display:none" />
+        <button id="openResetBtn" class="btn-ghost btn-danger" type="button">Reset</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add / Edit Topic Modal -->
+  <div id="topicModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
+    <div class="modal">
+      <h2 id="topicModalTitle">Add Topic</h2>
+      <div class="field">
+        <label for="modalTitleInput">Topic Title</label>
+        <input id="modalTitleInput" type="text" placeholder="e.g. Binomial Theorem & Finite Sums" />
+      </div>
+      <div class="field">
+        <label for="modalCategoryInput">Category</label>
+        <select id="modalCategoryInput">
+          <option value="Maths">Maths</option>
+          <option value="Computer">Computer</option>
+          <option value="Reasoning">Reasoning</option>
+          <option value="English">English</option>
+          <option value="Mixed / Test">Mixed / Test</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="modalClassesInput">Total Classes (leave 0 for TBD)</label>
+        <input id="modalClassesInput" type="number" min="0" max="100" value="0" />
+      </div>
+      <div class="modal-actions">
+        <button id="cancelTopicModal" class="btn-ghost" type="button">Cancel</button>
+        <button id="saveTopicModal" class="btn-primary" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal">
+      <h2 id="resetModalTitle">Reset All Progress?</h2>
+      <p>This will clear all logged classes, mastery stages, notes, and custom topics, restoring the default 50-topic list (131 scheduled classes).</p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" class="btn-ghost" type="button">Cancel</button>
+        <button id="confirmResetBtn" class="btn-ghost btn-danger" type="button">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'nimcet_2027_tracker_v2';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 50;
+
+      // 30 Original Scheduled Topics (131 classes) + 20 Revised NIMCET Syllabus Gaps (TBD, no Vectors)
+      const DEFAULT_TOPICS = [
+        { id: 1, title: 'Set Theory & Series Completion', totalClasses: 7, category: 'Mixed / Test' },
+        { id: 2, title: 'Relation', totalClasses: 2, category: 'Maths' },
+        { id: 3, title: 'Function', totalClasses: 4, category: 'Maths' },
+        { id: 4, title: 'Progression (Sequence & Series) AP, GP, HP & Problem on Age', totalClasses: 12, category: 'Mixed / Test' },
+        { id: 5, title: 'Test Paper Analysis & Problem on Number', totalClasses: 2, category: 'Mixed / Test' },
+        { id: 6, title: 'Logical Venn Diagram', totalClasses: 1, category: 'Reasoning' },
+        { id: 7, title: 'Trigonometry Ratio & Identities', totalClasses: 10, category: 'Maths' },
+        { id: 8, title: 'Inverse Trigonometry & Pipes & Cisterns & Time & Work', totalClasses: 4, category: 'Mixed / Test' },
+        { id: 9, title: 'Trigonometric Equations & Computer: Number System', totalClasses: 2, category: 'Mixed / Test' },
+        { id: 10, title: 'Exponential Series & Computer: Boolean', totalClasses: 3, category: 'Mixed / Test' },
+        { id: 11, title: 'Logarithm Series', totalClasses: 3, category: 'Maths' },
+        { id: 12, title: 'Calculus: Limit & Computer Class Complements', totalClasses: 7, category: 'Mixed / Test' },
+        { id: 13, title: 'Continuity & Differentiability & Computer: Signed & Unsigned Binary', totalClasses: 5, category: 'Mixed / Test' },
+        { id: 14, title: 'Probability & Statistics & Puzzle Test', totalClasses: 7, category: 'Mixed / Test' },
+        { id: 15, title: 'Probability Distribution', totalClasses: 1, category: 'Maths' },
+        { id: 16, title: 'Poisson Distribution & Mathematical Expectation', totalClasses: 2, category: 'Maths' },
+        { id: 17, title: 'Algebra: Matrix & Determinant', totalClasses: 7, category: 'Maths' },
+        { id: 18, title: 'Floating Point Representation', totalClasses: 1, category: 'Computer' },
+        { id: 19, title: 'Logic Gates', totalClasses: 1, category: 'Computer' },
+        { id: 20, title: 'Differentiation, Partial Differentiation & Rate of Change', totalClasses: 5, category: 'Maths' },
+        { id: 21, title: 'Computer: Digital Logic (Codes)', totalClasses: 1, category: 'Computer' },
+        { id: 22, title: 'Permutation & Combination, Coding-Decoding, Blood Relation & Ratio-Proportion', totalClasses: 13, category: 'Mixed / Test' },
+        { id: 23, title: 'Direction Sense Test', totalClasses: 1, category: 'Reasoning' },
+        { id: 24, title: 'Tangent & Normal', totalClasses: 3, category: 'Maths' },
+        { id: 25, title: 'Calculus: Indefinite Integral', totalClasses: 6, category: 'Maths' },
+        { id: 26, title: 'Important Class: Digital Logic Flip-Flop', totalClasses: 1, category: 'Computer' },
+        { id: 27, title: 'Calculus: Definite Integral', totalClasses: 7, category: 'Maths' },
+        { id: 28, title: 'Quadratic Equation', totalClasses: 7, category: 'Maths' },
+        { id: 29, title: 'Masterclass: Quadratic Equation', totalClasses: 4, category: 'Maths' },
+        { id: 30, title: 'Important Class: Normal Distribution', totalClasses: 2, category: 'Maths' },
+        // Revised NIMCET Syllabus Gaps (TBD Classes, Vectors excluded)
+        { id: 31, title: 'Coordinate Geometry: Straight Line & Pair of Lines', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 32, title: 'Coordinate Geometry: Circle, Parabola, Ellipse & Hyperbola', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 33, title: 'Binomial Theorem & Finite Sums', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 34, title: 'Calculus: Maxima & Minima', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 35, title: 'Calculus: Area Under Curves', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 36, title: 'Trigonometry: Heights, Distances & Solution of Triangles', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 37, title: 'Set Theory & Logic: Truth Tables, Connectives & Tautologies', totalClasses: 0, category: 'Maths', isGap: true },
+        { id: 38, title: 'Seating Arrangements (Linear & Circular) & Scheduling', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 39, title: 'Syllogism, Statements & Conclusions / Arguments', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 40, title: 'Input-Output & Alphanumeric Series', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 41, title: 'Data Interpretation (Tables, Charts & Graphs)', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 42, title: 'Data Sufficiency & Non-Verbal / Mirror Images', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 43, title: 'Arithmetic: Percentage, Profit/Loss, SI/CI, Avg, TSD & Mensuration', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 44, title: 'Computer Hardware: CPU, Memory (RAM/ROM/Cache), I/O & Storage', totalClasses: 0, category: 'Computer', isGap: true },
+        { id: 45, title: 'Computer Software: Operating Systems & System/Application Software', totalClasses: 0, category: 'Computer', isGap: true },
+        { id: 46, title: 'Internet, Email & Online Security Basics', totalClasses: 0, category: 'Computer', isGap: true },
+        { id: 47, title: 'Reading Comprehension & Technical Writing', totalClasses: 0, category: 'English', isGap: true },
+        { id: 48, title: 'Vocabulary (Synonyms, Antonyms, Idioms & Usage)', totalClasses: 0, category: 'English', isGap: true },
+        { id: 49, title: 'Grammar, Error Spotting & Sentence Correction', totalClasses: 0, category: 'English', isGap: true },
+        { id: 50, title: "Rolle's Theorem & Lagrange's Mean Value Theorem", totalClasses: 0, category: 'Maths', isGap: true }
+      ];
+
+      function buildInitialState() {
+        return {
+          theme: 'dark',
+          pace: 2,
+          topics: DEFAULT_TOPICS.map(t => ({
+            id: t.id,
+            title: t.title,
+            totalClasses: t.totalClasses,
+            category: t.category,
+            isGap: !!t.isGap,
+            done: 0,
+            lectureDone: false,
+            formulaNoted: false,
+            patternDrilled: false,
+            note: ''
+          }))
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return buildInitialState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.topics)) return buildInitialState();
+          return parsed;
+        } catch (err) {
+          return buildInitialState();
+        }
+      }
+
+      let state = loadState();
+      let activeCategory = 'All';
+      let editingTopicId = null;
+      const openNotes = new Set();
+
+      // DOM refs
+      const topicListEl = document.getElementById('topicList');
+      const brandSubtitleEl = document.getElementById('brandSubtitle');
+      const heroPercentEl = document.getElementById('heroPercent');
+      const completedClassesEl = document.getElementById('completedClasses');
+      const classesLeftBadgeEl = document.getElementById('classesLeftBadge');
+      const ringProgressEl = document.getElementById('ringProgress');
+      const linearBarFillEl = document.getElementById('linearBarFill');
+      const paceInputEl = document.getElementById('paceInput');
+      const etaTextEl = document.getElementById('etaText');
+      const etaDateEl = document.getElementById('etaDate');
+      const statMasteredEl = document.getElementById('statMastered');
+      const statPatternsEl = document.getElementById('statPatterns');
+      const statLecturesEl = document.getElementById('statLectures');
+      const searchInputEl = document.getElementById('searchInput');
+      const statusFilterEl = document.getElementById('statusFilter');
+      const resultsCountEl = document.getElementById('resultsCount');
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const themeIconEl = document.getElementById('themeIcon');
+      const themeLabelEl = document.getElementById('themeLabel');
+
+      // Modals
+      const topicModal = document.getElementById('topicModal');
+      const topicModalTitle = document.getElementById('topicModalTitle');
+      const modalTitleInput = document.getElementById('modalTitleInput');
+      const modalCategoryInput = document.getElementById('modalCategoryInput');
+      const modalClassesInput = document.getElementById('modalClassesInput');
+      const resetModal = document.getElementById('resetModal');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function applyTheme() {
+        const theme = state.theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          themeIconEl.textContent = '\uD83C\uDF19';
+          themeLabelEl.textContent = 'Dark Mode';
+        } else {
+          themeIconEl.textContent = '\u2600\uFE0F';
+          themeLabelEl.textContent = 'Light Mode';
+        }
+      }
+
+      function getCategoryBadgeClass(cat) {
+        if (cat === 'Maths') return 'badge-maths';
+        if (cat === 'Computer') return 'badge-computer';
+        if (cat === 'Reasoning') return 'badge-reasoning';
+        if (cat === 'English') return 'badge-english';
+        return 'badge-mixed';
+      }
+
+      function updateDashboard() {
+        const totalTopics = state.topics.length;
+        const totalClasses = state.topics.reduce((sum, t) => sum + (Number(t.totalClasses) || 0), 0);
+        const doneClasses = state.topics.reduce((sum, t) => sum + Math.min(Number(t.done) || 0, Number(t.totalClasses) || 0), 0);
+        const classesLeft = Math.max(0, totalClasses - doneClasses);
+        const pct = totalClasses > 0 ? Math.round((doneClasses / totalClasses) * 100) : 0;
+
+        const mastered = state.topics.filter(t => t.lectureDone && t.formulaNoted && t.patternDrilled).length;
+        const patterns = state.topics.filter(t => t.patternDrilled).length;
+        const lectures = state.topics.filter(t => t.lectureDone).length;
+
+        brandSubtitleEl.textContent = `Offline-First Class & Pattern Mastery \u2022 ${totalTopics} Topics`;
+        heroPercentEl.textContent = `${pct}%`;
+        completedClassesEl.textContent = `${doneClasses} / ${totalClasses}`;
+        classesLeftBadgeEl.textContent = `${classesLeft} ${classesLeft === 1 ? 'class' : 'classes'} left`;
+
+        const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
+        ringProgressEl.style.strokeDashoffset = String(offset);
+        linearBarFillEl.style.width = `${pct}%`;
+
+        const pace = Math.max(1, parseInt(paceInputEl.value, 10) || 1);
+        state.pace = pace;
+        if (classesLeft === 0 && totalClasses > 0) {
+          etaTextEl.textContent = 'Syllabus Classes Complete!';
+          etaDateEl.textContent = '';
+        } else {
+          const days = Math.ceil(classesLeft / pace);
+          etaTextEl.textContent = `Est. Completion: ~${days} ${days === 1 ? 'day' : 'days'}`;
+          const target = new Date();
+          target.setDate(target.getDate() + days);
+          const dateStr = target.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          etaDateEl.textContent = `(${dateStr})`;
+        }
+
+        statMasteredEl.textContent = `${mastered} / ${totalTopics}`;
+        statPatternsEl.textContent = `${patterns} / ${totalTopics}`;
+        statLecturesEl.textContent = `${lectures} / ${totalTopics}`;
+      }
+
+      function getFilteredTopics() {
+        const query = searchInputEl.value.trim().toLowerCase();
+        const status = statusFilterEl.value;
+
+        return state.topics.filter(t => {
+          if (activeCategory !== 'All' && t.category !== activeCategory) return false;
+          if (query && !t.title.toLowerCase().includes(query) && !t.category.toLowerCase().includes(query)) return false;
+
+          const isMastered = t.lectureDone && t.formulaNoted && t.patternDrilled;
+          const isInProgress = !t.lectureDone && ((t.done || 0) > 0 || t.formulaNoted || t.patternDrilled);
+
+          if (status === 'pending' && (t.lectureDone || isInProgress)) return false;
+          if (status === 'in-progress' && !isInProgress) return false;
+          if (status === 'completed' && !t.lectureDone) return false;
+          if (status === 'mastered' && !isMastered) return false;
+          if (status === 'tbd' && Number(t.totalClasses) > 0) return false;
+
+          return true;
+        });
+      }
+
+      const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      const editSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+      const deleteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+      const noteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
+
+      function renderTopics() {
+        const filtered = getFilteredTopics();
+        resultsCountEl.textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+
+        if (filtered.length === 0) {
+          topicListEl.innerHTML = '<div class="empty-state">No topics match your current search or filters.</div>';
+          return;
+        }
+
+        topicListEl.innerHTML = filtered.map((t, idx) => {
+          const total = Number(t.totalClasses) || 0;
+          const done = Math.min(Number(t.done) || 0, total);
+          const pct = total > 0 ? Math.round((done / total) * 100) : (t.lectureDone ? 100 : 0);
+          const isNoteOpen = openNotes.has(t.id);
+          const hasNote = Boolean(t.note && t.note.trim());
+
+          const counterHtml = total > 0
+            ? `<div class="cnt-group">
+                 <button class="cnt-btn" type="button" data-action="dec" data-id="${t.id}" ${done <= 0 ? 'disabled' : ''} aria-label="Decrease classes">&minus;</button>
+                 <span class="cnt-display">${done} / ${total}</span>
+                 <button class="cnt-btn" type="button" data-action="inc" data-id="${t.id}" ${done >= total ? 'disabled' : ''} aria-label="Increase classes">+</button>
+               </div>`
+            : `<button class="tbd-btn" type="button" data-action="edit" data-id="${t.id}">Classes: TBD &bull; + Set</button>`;
+
+          return `
+            <article class="topic-card ${t.lectureDone ? 'is-complete' : ''}" data-id="${t.id}">
+              <div class="topic-head">
+                <div class="topic-info">
+                  <span class="topic-num">${t.id}</span>
+                  <div class="topic-title-wrap">
+                    <h3 class="topic-title">${escapeHtml(t.title)}</h3>
+                    <div class="badge-row">
+                      <span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
+                      ${t.isGap ? '<span class="badge badge-gap">Gap / Revised</span>' : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="topic-actions">
+                  ${counterHtml}
+                  <button class="icon-btn" type="button" data-action="edit" data-id="${t.id}" title="Edit topic & classes" aria-label="Edit topic">${editSvg}</button>
+                  <button class="icon-btn delete-btn" type="button" data-action="delete" data-id="${t.id}" title="Delete topic" aria-label="Delete topic">${deleteSvg}</button>
+                </div>
+              </div>
+
+              <div class="card-progress">
+                <div class="card-progress-fill" style="width:${pct}%"></div>
+              </div>
+
+              <div class="stages-row">
+                <div class="stages">
+                  <button class="stage-pill ${t.lectureDone ? 'active-lecture' : ''}" type="button" data-action="toggle-lecture" data-id="${t.id}">
+                    ${checkSvg} Lecture Done
+                  </button>
+                  <button class="stage-pill ${t.formulaNoted ? 'active-formula' : ''}" type="button" data-action="toggle-formula" data-id="${t.id}">
+                    ${checkSvg} Formula Noted
+                  </button>
+                  <button class="stage-pill ${t.patternDrilled ? 'active-pattern' : ''}" type="button" data-action="toggle-pattern" data-id="${t.id}">
+                    ${checkSvg} Pattern Drilled
+                  </button>
+                </div>
+
+                <button class="note-toggle-btn ${hasNote ? 'has-note' : ''}" type="button" data-action="toggle-note" data-id="${t.id}">
+                  ${noteSvg} ${hasNote ? 'Formula Peek (Saved)' : 'Formula Peek'}
+                </button>
+              </div>
+
+              <div class="note-drawer ${isNoteOpen ? 'open' : ''}" id="note-drawer-${t.id}">
+                <label for="note-${t.id}">Key Formulas, Shortcuts &amp; Instructor Patterns (auto-saves)</label>
+                <textarea id="note-${t.id}" class="note-textarea" data-action="note-input" data-id="${t.id}" placeholder="Jot down 2-3 core formulas or tricks for quick peeking during practice...">${escapeHtml(t.note || '')}</textarea>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        updateDashboard();
+        renderTopics();
+      }
+
+      function openEditModal(topicId) {
+        const topic = state.topics.find(t => t.id === topicId);
+        if (!topic) return;
+        editingTopicId = topicId;
+        topicModalTitle.textContent = 'Edit Topic';
+        modalTitleInput.value = topic.title;
+        modalCategoryInput.value = topic.category;
+        modalClassesInput.value = Number(topic.totalClasses) || 0;
+        topicModal.classList.add('open');
+        modalTitleInput.focus();
+      }
+
+      function openAddModal() {
+        editingTopicId = null;
+        topicModalTitle.textContent = 'Add New Topic';
+        modalTitleInput.value = '';
+        modalCategoryInput.value = 'Maths';
+        modalClassesInput.value = 0;
+        topicModal.classList.add('open');
+        modalTitleInput.focus();
+      }
+
+      function closeTopicModal() {
+        topicModal.classList.remove('open');
+      }
+
+      // Event Delegation for topic list
+      topicListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = Number(btn.dataset.id);
+        const topic = state.topics.find(t => t.id === id);
+        if (!topic) return;
+
+        if (action === 'inc') {
+          const total = Number(topic.totalClasses) || 0;
+          if (topic.done < total) {
+            topic.done += 1;
+            if (topic.done >= total && total > 0) topic.lectureDone = true;
+            saveState();
+            renderAll();
+          }
+        } else if (action === 'dec') {
+          if (topic.done > 0) {
+            topic.done -= 1;
+            if (topic.done < Number(topic.totalClasses)) topic.lectureDone = false;
+            saveState();
+            renderAll();
+          }
+        } else if (action === 'toggle-lecture') {
+          const next = !topic.lectureDone;
+          topic.lectureDone = next;
+          if (next) {
+            topic.done = Number(topic.totalClasses) || 0;
+          } else {
+            topic.done = 0;
+          }
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-formula') {
+          topic.formulaNoted = !topic.formulaNoted;
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-pattern') {
+          topic.patternDrilled = !topic.patternDrilled;
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-note') {
+          if (openNotes.has(id)) openNotes.delete(id);
+          else openNotes.add(id);
+          const drawer = document.getElementById(`note-drawer-${id}`);
+          if (drawer) drawer.classList.toggle('open');
+        } else if (action === 'edit') {
+          openEditModal(id);
+        } else if (action === 'delete') {
+          state.topics = state.topics.filter(t => t.id !== id);
+          openNotes.delete(id);
+          saveState();
+          renderAll();
+          showToast('Topic deleted');
+        }
+      });
+
+      topicListEl.addEventListener('input', (e) => {
+        if (e.target.dataset.action === 'note-input') {
+          const id = Number(e.target.dataset.id);
+          const topic = state.topics.find(t => t.id === id);
+          if (!topic) return;
+          topic.note = e.target.value;
+          saveState();
+        }
+      });
+
+      // Header & Filters
+      themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        applyTheme();
+        saveState();
+      });
+
+      paceInputEl.addEventListener('input', () => {
+        updateDashboard();
+        saveState();
+      });
+
+      searchInputEl.addEventListener('input', renderTopics);
+      statusFilterEl.addEventListener('change', renderTopics);
+
+      document.getElementById('categoryChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderTopics();
+      });
+
+      // Add / Edit Modal handlers
+      document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+      document.getElementById('cancelTopicModal').addEventListener('click', closeTopicModal);
+      topicModal.addEventListener('click', (e) => {
+        if (e.target === topicModal) closeTopicModal();
+      });
+
+      document.getElementById('saveTopicModal').addEventListener('click', () => {
+        const title = modalTitleInput.value.trim();
+        if (!title) {
+          showToast('Please enter a topic title');
+          return;
+        }
+        const category = modalCategoryInput.value;
+        const totalClasses = Math.max(0, parseInt(modalClassesInput.value, 10) || 0);
+
+        if (editingTopicId !== null) {
+          const topic = state.topics.find(t => t.id === editingTopicId);
+          if (topic) {
+            topic.title = title;
+            topic.category = category;
+            topic.totalClasses = totalClasses;
+            if (topic.done > totalClasses) topic.done = totalClasses;
+            if (totalClasses > 0 && topic.done === totalClasses) topic.lectureDone = true;
+            if (totalClasses > 0 && topic.done < totalClasses) topic.lectureDone = false;
+            showToast('Topic updated');
+          }
+        } else {
+          const nextId = state.topics.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0) + 1;
+          state.topics.push({
+            id: nextId,
+            title,
+            category,
+            totalClasses,
+            isGap: false,
+            done: 0,
+            lectureDone: false,
+            formulaNoted: false,
+            patternDrilled: false,
+            note: ''
+          });
+          showToast('Topic added');
+        }
+
+        saveState();
+        closeTopicModal();
+        renderAll();
+      });
+
+      // Reset Modal handlers
+      document.getElementById('openResetBtn').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.remove('open');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        const currentTheme = state.theme;
+        state = buildInitialState();
+        state.theme = currentTheme;
+        openNotes.clear();
+        saveState();
+        resetModal.classList.remove('open');
+        paceInputEl.value = state.pace;
+        renderAll();
+        showToast('Progress reset to default');
+      });
+
+      // Export / Import JSON
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'nimcet_2027_syllabus_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported');
+      });
+
+      const importFileEl = document.getElementById('importFile');
+      document.getElementById('importBtn').addEventListener('click', () => importFileEl.click());
+      importFileEl.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.topics)) throw new Error('Invalid');
+            state = parsed;
+            saveState();
+            paceInputEl.value = state.pace || 2;
+            applyTheme();
+            renderAll();
+            showToast('Backup imported successfully');
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+          importFileEl.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // Boot
+      paceInputEl.value = state.pace || 2;
+      applyTheme();
+      renderAll();
+
+      // Inject inline Web App Manifest for standalone Home Screen installation
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='192' y2='192' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='52' fill='url(%23g)'/%3E%3Cpath d='M126 61H67L102 96L67 131H126' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='138' cy='54' r='9.5' fill='%23a5f3fc'/%3E%3C/svg%3E";
+        const manifest = {
+          name: 'NIMCET 2027 Syllabus Tracker',
+          short_name: 'NIMCET Tracker',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#090d16',
+          theme_color: '#090d16',
+          icons: [{ src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }]
+        };
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        document.head.appendChild(manifestLink);
+      } catch (err) {
+        // Ignore manifest errors in restricted previews
+      }
+    })();
+  </script>
+</body>
+</html>
