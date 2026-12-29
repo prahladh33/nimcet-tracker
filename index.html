@@ -128,11 +128,81 @@
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
       display: block;
       filter: drop-shadow(0 8px 18px var(--accent-glow));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brand:hover .brand-logo {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    @keyframes logoPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.45); }
+    }
+
+    .logo-live {
+      animation: logoFloat 3.6s ease-in-out infinite;
+    }
+
+    .logo-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logoPulseDot 2.2s ease-in-out infinite;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.14));
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px -8px var(--accent-glow);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .countdown-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .countdown-edit-icon {
+      width: 12px;
+      height: 12px;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+
+    .countdown-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+      animation: logoPulseDot 2s ease-in-out infinite;
     }
 
     .brand-text h1 {
@@ -172,11 +242,9 @@
       transform: translateY(-1px);
     }
 
-    /* Glass Panels */
+    /* Glass Panels (kept crisp for smooth 60fps scrolling) */
     .panel {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-lg);
@@ -352,25 +420,62 @@
       font-weight: 500;
     }
 
-    .stat-pill strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
-
     .dot-green { background: var(--success); }
     .dot-cyan { background: var(--info); }
     .dot-purple { background: var(--purple); }
+    .dot-amber { background: var(--warning); }
 
-    /* Controls / Filter Bar */
+    /* Subject-Wise Progress Bars */
+    .subject-bars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .subj-item {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .subj-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .subj-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .subj-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Controls Panel */
     .controls {
-      padding: 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -378,8 +483,8 @@
 
     .controls-top {
       display: flex;
-      gap: 10px;
       align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -402,16 +507,17 @@
 
     .search-input {
       width: 100%;
-      padding: 10px 14px 10px 38px;
+      padding: 10px 12px 10px 38px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: var(--surface-solid);
-      font-size: 0.88rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .search-input:focus {
-      outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
@@ -420,10 +526,55 @@
       padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: var(--surface-solid);
+      background: var(--surface-elevated);
+      color: var(--text);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      outline: none;
+    }
+
+    .status-select:focus {
+      border-color: var(--accent);
+    }
+
+    .subj-maths { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .subj-reasoning { background: linear-gradient(90deg, #10b981, #34d399); }
+    .subj-computer { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+    .subj-english { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    /* Topic List & Cards (no per-card backdrop-filter to eliminate mobile lag) */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 160px;
+    }
+
+    .topic-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .topic-card.is-complete {
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+
+    .topic-card.needs-rev {
+      border-color: rgba(245, 158, 11, 0.5);
     }
 
     .btn-primary {
@@ -525,34 +676,6 @@
       font-weight: 500;
     }
 
-    /* Topic List & Cards */
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .topic-card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .topic-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .topic-card.is-complete {
-      border-color: rgba(16, 185, 129, 0.42);
-    }
-
     .topic-head {
       display: flex;
       align-items: flex-start;
@@ -625,7 +748,7 @@
     .badge-english { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
     .badge-mixed { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
     .badge-gap { background: var(--warning-bg); color: var(--warning); border: 1px dashed rgba(245, 158, 11, 0.35); }
-
+    .badge-rev { background: rgba(245, 158, 11, 0.18); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.38); }
     [data-theme="light"] .badge-maths { color: #4338ca; }
     [data-theme="light"] .badge-computer { color: #0e7490; }
     [data-theme="light"] .badge-reasoning { color: #047857; }
@@ -813,9 +936,16 @@
       color: var(--success);
     }
 
+    .stage-pill.active-rev {
+      background: var(--warning-bg);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--warning);
+    }
+
     .stage-pill.active-lecture svg,
     .stage-pill.active-formula svg,
-    .stage-pill.active-pattern svg {
+    .stage-pill.active-pattern svg,
+    .stage-pill.active-rev svg {
       opacity: 1;
     }
 
@@ -1035,6 +1165,10 @@
       .stat-row {
         justify-content: center;
       }
+      .subject-bars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
       .stages-row {
         flex-direction: column;
         align-items: flex-start;
@@ -1047,33 +1181,43 @@
     <!-- Header -->
     <header class="topbar">
       <div class="brand">
-        <!-- Custom geometric SVG emblem -->
-        <svg class="brand-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Live animated geometric SVG emblem -->
+        <svg class="brand-logo logo-live" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#6366f1" />
               <stop offset="100%" stop-color="#06b6d4" />
             </linearGradient>
             <linearGradient id="logoGloss" x1="22" y1="0" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
               <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
             </linearGradient>
           </defs>
           <rect width="44" height="44" rx="13" fill="url(#logoGrad)" />
           <rect x="1" y="1" width="42" height="20" rx="12" fill="url(#logoGloss)" />
           <path d="M29 14H15.5L23.5 22L15.5 30H29" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="31.5" cy="12.5" r="2.2" fill="#a5f3fc" />
+          <circle class="logo-dot" cx="31.5" cy="12.5" r="2.4" fill="#a5f3fc" />
         </svg>
         <div class="brand-text">
           <h1>NIMCET 2027 &bull; Syllabus Tracker</h1>
-          <span id="brandSubtitle">Offline-First Class &amp; Pattern Mastery &bull; 50 Topics</span>
+          <span id="brandSubtitle">Offline-First Class &amp; Pattern Mastery &bull; 64 Topics</span>
         </div>
       </div>
 
-      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
-        <span id="themeIcon">&#9728;&#65039;</span>
-        <span id="themeLabel">Light Mode</span>
-      </button>
+      <div class="header-actions">
+        <button id="countdownBtn" class="countdown-pill" type="button" title="Click to customize exam date & time">
+          <span class="countdown-dot"></span>
+          <span id="countdownText">NIMCET 2027: --d --h</span>
+          <svg class="countdown-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon">&#9728;&#65039;</span>
+          <span id="themeLabel">Light Mode</span>
+        </button>
+      </div>
     </header>
 
     <!-- Hero Progress Dashboard -->
@@ -1098,9 +1242,9 @@
       <div class="hero-main">
         <div class="hero-top">
           <div class="hero-count">
-            <strong id="completedClasses">0 / 131</strong><span>Classes</span>
+            <strong id="completedClasses">0 / 239</strong><span>Classes</span>
           </div>
-          <div id="classesLeftBadge" class="left-pill">131 classes left</div>
+          <div id="classesLeftBadge" class="left-pill">239 classes left</div>
         </div>
 
         <div class="linear-track">
@@ -1110,13 +1254,33 @@
         <div class="pace-bar">
           <span>Pace:</span>
           <input id="paceInput" class="pace-input" type="number" min="1" max="20" value="2" aria-label="Classes per day" />
-          <span>classes/day &rarr; <strong id="etaText">Est. Completion: ~66 days</strong> <span id="etaDate" style="color:var(--text-muted)"></span></span>
+          <span>classes/day &rarr; <strong id="etaText">Est. Completion: ~120 days</strong> <span id="etaDate" style="color:var(--text-muted)"></span></span>
         </div>
 
         <div class="stat-row">
-          <div class="stat-pill"><span class="dot dot-green"></span> Mastered: <strong id="statMastered">0 / 50</strong></div>
-          <div class="stat-pill"><span class="dot dot-cyan"></span> Patterns: <strong id="statPatterns">0 / 50</strong></div>
-          <div class="stat-pill"><span class="dot dot-purple"></span> Lectures: <strong id="statLectures">0 / 50</strong></div>
+          <div class="stat-pill"><span class="dot dot-green"></span> Mastered: <strong id="statMastered">0 / 64</strong></div>
+          <div class="stat-pill"><span class="dot dot-cyan"></span> Patterns: <strong id="statPatterns">0 / 64</strong></div>
+          <div class="stat-pill"><span class="dot dot-purple"></span> Lectures: <strong id="statLectures">0 / 64</strong></div>
+          <div class="stat-pill"><span class="dot dot-amber"></span> Revision: <strong id="statRevision">0</strong></div>
+        </div>
+
+        <div class="subject-bars" aria-label="Subject-wise progress">
+          <div class="subj-item">
+            <div class="subj-meta"><span>Maths</span><span id="subjMathsPct">0%</span></div>
+            <div class="subj-track"><div id="subjMathsBar" class="subj-fill subj-maths"></div></div>
+          </div>
+          <div class="subj-item">
+            <div class="subj-meta"><span>Reasoning</span><span id="subjReasoningPct">0%</span></div>
+            <div class="subj-track"><div id="subjReasoningBar" class="subj-fill subj-reasoning"></div></div>
+          </div>
+          <div class="subj-item">
+            <div class="subj-meta"><span>Computer</span><span id="subjComputerPct">0%</span></div>
+            <div class="subj-track"><div id="subjComputerBar" class="subj-fill subj-computer"></div></div>
+          </div>
+          <div class="subj-item">
+            <div class="subj-meta"><span>English</span><span id="subjEnglishPct">0%</span></div>
+            <div class="subj-track"><div id="subjEnglishBar" class="subj-fill subj-english"></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1138,6 +1302,7 @@
           <option value="in-progress">Status: In Progress</option>
           <option value="completed">Status: Lecture Done</option>
           <option value="mastered">Status: Mastered (3/3)</option>
+          <option value="revision">Status: Needs Revision</option>
           <option value="tbd">Status: TBD Classes</option>
         </select>
 
@@ -1153,7 +1318,7 @@
           <button class="chip" data-cat="English" type="button">English</button>
           <button class="chip" data-cat="Mixed / Test" type="button">Mixed / Test</button>
         </div>
-        <span id="resultsCount" class="results-count">Showing 50 of 50 topics</span>
+        <span id="resultsCount" class="results-count">Showing 64 of 64 topics</span>
       </div>
     </section>
 
@@ -1162,7 +1327,7 @@
 
     <!-- Footer Backup Bar -->
     <footer class="panel footer-bar">
-      <span>Auto-saved locally in your browser &bull; Revised NIMCET syllabus (Vectors excluded)</span>
+      <span>Auto-saved locally in your browser &bull; Updated from your JMA Batch 2027 PDF (Oct 2025 – Dec 2026)</span>
       <div class="footer-actions">
         <button id="exportBtn" class="btn-ghost" type="button">Export JSON</button>
         <button id="importBtn" class="btn-ghost" type="button">Import JSON</button>
@@ -1205,10 +1370,30 @@
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="modal">
       <h2 id="resetModalTitle">Reset All Progress?</h2>
-      <p>This will clear all logged classes, mastery stages, notes, and custom topics, restoring the default 50-topic list (131 scheduled classes).</p>
+      <p>This will clear all logged classes, mastery stages, notes, and custom topics, restoring the default 64-topic list with your organized revision classes.</p>
       <div class="modal-actions">
         <button id="cancelResetBtn" class="btn-ghost" type="button">Cancel</button>
         <button id="confirmResetBtn" class="btn-ghost btn-danger" type="button">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Exam Timer Modal -->
+  <div id="timerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+    <div class="modal">
+      <h2 id="timerModalTitle">Customize Exam Timer</h2>
+      <p>Set your target exam label, date, and time (for example, switch between NIMCET 2027 and NIMCET 2028 anytime).</p>
+      <div class="field">
+        <label for="examLabelInput">Exam Label</label>
+        <input id="examLabelInput" type="text" placeholder="e.g. NIMCET 2027" />
+      </div>
+      <div class="field">
+        <label for="examDateTimeInput">Target Date &amp; Time</label>
+        <input id="examDateTimeInput" type="datetime-local" />
+      </div>
+      <div class="modal-actions">
+        <button id="cancelTimerModal" class="btn-ghost" type="button">Cancel</button>
+        <button id="saveTimerModal" class="btn-primary" type="button">Save Timer</button>
       </div>
     </div>
   </div>
@@ -1217,10 +1402,10 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'nimcet_2027_tracker_v2';
+      const STORAGE_KEY = 'nimcet_2027_tracker_v3';
       const RING_CIRCUMFERENCE = 2 * Math.PI * 50;
 
-      // 30 Original Scheduled Topics (131 classes) + 20 Revised NIMCET Syllabus Gaps (TBD, no Vectors)
+      // 30 Original Scheduled Topics (131 classes) + Updated PDF Class Counts (May–Dec 2026) + Individual Organized Revision Chapters + Remaining Syllabus Gaps
       const DEFAULT_TOPICS = [
         { id: 1, title: 'Set Theory & Series Completion', totalClasses: 7, category: 'Mixed / Test' },
         { id: 2, title: 'Relation', totalClasses: 2, category: 'Maths' },
@@ -1252,33 +1437,51 @@
         { id: 28, title: 'Quadratic Equation', totalClasses: 7, category: 'Maths' },
         { id: 29, title: 'Masterclass: Quadratic Equation', totalClasses: 4, category: 'Maths' },
         { id: 30, title: 'Important Class: Normal Distribution', totalClasses: 2, category: 'Maths' },
-        // Revised NIMCET Syllabus Gaps (TBD Classes, Vectors excluded)
-        { id: 31, title: 'Coordinate Geometry: Straight Line & Pair of Lines', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 32, title: 'Coordinate Geometry: Circle, Parabola, Ellipse & Hyperbola', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 33, title: 'Binomial Theorem & Finite Sums', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 34, title: 'Calculus: Maxima & Minima', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 35, title: 'Calculus: Area Under Curves', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 36, title: 'Trigonometry: Heights, Distances & Solution of Triangles', totalClasses: 0, category: 'Maths', isGap: true },
+        // Updated exact counts from your JMA Batch 2027 PDF (May–Dec 2026)
+        { id: 31, title: 'Coordinate Geometry: Straight Line & Pair of Lines', totalClasses: 14, category: 'Maths' },
+        { id: 32, title: 'Coordinate Geometry: Circle (10), Parabola (5), Ellipse (5) & Hyperbola (2)', totalClasses: 22, category: 'Maths' },
+        { id: 33, title: 'Binomial Theorem & Finite Sums', totalClasses: 6, category: 'Maths' },
+        { id: 34, title: 'Calculus: Maxima & Minima', totalClasses: 3, category: 'Maths' },
+        { id: 35, title: 'Calculus: Area Under Curves', totalClasses: 8, category: 'Maths' },
+        { id: 36, title: 'Trigonometry: Heights, Distances & Properties of Triangle', totalClasses: 8, category: 'Maths' },
         { id: 37, title: 'Set Theory & Logic: Truth Tables, Connectives & Tautologies', totalClasses: 0, category: 'Maths', isGap: true },
         { id: 38, title: 'Seating Arrangements (Linear & Circular) & Scheduling', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 39, title: 'Syllogism, Statements & Conclusions / Arguments', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 39, title: 'Syllogism, Statements & Conclusions / Arguments', totalClasses: 2, category: 'Reasoning' },
         { id: 40, title: 'Input-Output & Alphanumeric Series', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 41, title: 'Data Interpretation (Tables, Charts & Graphs)', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 41, title: 'Data Interpretation (Tabulation, Bar, Pie Charts & Line Graphs)', totalClasses: 2, category: 'Reasoning' },
         { id: 42, title: 'Data Sufficiency & Non-Verbal / Mirror Images', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 43, title: 'Arithmetic: Percentage, Profit/Loss, SI/CI, Avg, TSD & Mensuration', totalClasses: 0, category: 'Reasoning', isGap: true },
+        { id: 43, title: 'Arithmetic: SI, CI, Profit/Loss & Problems on Train', totalClasses: 4, category: 'Reasoning' },
         { id: 44, title: 'Computer Hardware: CPU, Memory (RAM/ROM/Cache), I/O & Storage', totalClasses: 0, category: 'Computer', isGap: true },
         { id: 45, title: 'Computer Software: Operating Systems & System/Application Software', totalClasses: 0, category: 'Computer', isGap: true },
         { id: 46, title: 'Internet, Email & Online Security Basics', totalClasses: 0, category: 'Computer', isGap: true },
         { id: 47, title: 'Reading Comprehension & Technical Writing', totalClasses: 0, category: 'English', isGap: true },
         { id: 48, title: 'Vocabulary (Synonyms, Antonyms, Idioms & Usage)', totalClasses: 0, category: 'English', isGap: true },
         { id: 49, title: 'Grammar, Error Spotting & Sentence Correction', totalClasses: 0, category: 'English', isGap: true },
-        { id: 50, title: "Rolle's Theorem & Lagrange's Mean Value Theorem", totalClasses: 0, category: 'Maths', isGap: true }
+        { id: 50, title: "Rolle's Theorem & Lagrange's Mean Value Theorem", totalClasses: 1, category: 'Maths' },
+        // Additional classes found in your PDF
+        { id: 51, title: 'Increasing & Decreasing Functions', totalClasses: 2, category: 'Maths' },
+        { id: 52, title: 'Real Function', totalClasses: 6, category: 'Maths' },
+        { id: 53, title: 'Differential Equation', totalClasses: 5, category: 'Maths' },
+        { id: 54, title: 'Arithmetic Reasoning', totalClasses: 1, category: 'Reasoning' },
+        { id: 55, title: 'Logical Reasoning: Clocks & Calendar', totalClasses: 3, category: 'Reasoning' },
+        { id: 56, title: 'Reasoning: Analogy & Classification', totalClasses: 1, category: 'Reasoning' },
+        { id: 57, title: 'CUET PG: Data Structures & Operating Systems', totalClasses: 1, category: 'Computer' },
+        // Organized Revision Classes (#1 to #19) split by individual chapter
+        { id: 58, title: 'Revision: Set, Relation & Function (Rev #1–#2 & #11)', totalClasses: 3, category: 'Maths' },
+        { id: 59, title: 'Revision: Progression — Sequence & Series (Rev #3–#4)', totalClasses: 2, category: 'Maths' },
+        { id: 60, title: 'Revision: Quadratic Equation (Rev #5–#7)', totalClasses: 3, category: 'Maths' },
+        { id: 61, title: 'Revision: Binomial Theorem & Matrix (Rev #8)', totalClasses: 1, category: 'Maths' },
+        { id: 62, title: 'Revision: Algebra — Matrix (Rev #9–#10)', totalClasses: 2, category: 'Maths' },
+        { id: 63, title: 'Revision: Differential Calculus (Rev #12–#16)', totalClasses: 5, category: 'Maths' },
+        { id: 64, title: 'Revision: Integral Calculus (Rev #17–#19)', totalClasses: 3, category: 'Maths' }
       ];
 
       function buildInitialState() {
         return {
           theme: 'dark',
           pace: 2,
+          examLabel: 'NIMCET 2027',
+          examDateTime: '2027-06-07T09:00',
           topics: DEFAULT_TOPICS.map(t => ({
             id: t.id,
             title: t.title,
@@ -1289,6 +1492,7 @@
             lectureDone: false,
             formulaNoted: false,
             patternDrilled: false,
+            needsRevision: false,
             note: ''
           }))
         };
@@ -1325,14 +1529,26 @@
       const statMasteredEl = document.getElementById('statMastered');
       const statPatternsEl = document.getElementById('statPatterns');
       const statLecturesEl = document.getElementById('statLectures');
-      const searchInputEl = document.getElementById('searchInput');
-      const statusFilterEl = document.getElementById('statusFilter');
-      const resultsCountEl = document.getElementById('resultsCount');
+      const statRevisionEl = document.getElementById('statRevision');
+      const countdownBtn = document.getElementById('countdownBtn');
+      const countdownTextEl = document.getElementById('countdownText');
+      const timerModal = document.getElementById('timerModal');
+      const examLabelInput = document.getElementById('examLabelInput');
+      const examDateTimeInput = document.getElementById('examDateTimeInput');
+      const subjMathsPctEl = document.getElementById('subjMathsPct');
+      const subjMathsBarEl = document.getElementById('subjMathsBar');
+      const subjReasoningPctEl = document.getElementById('subjReasoningPct');
+      const subjReasoningBarEl = document.getElementById('subjReasoningBar');
+      const subjComputerPctEl = document.getElementById('subjComputerPct');
+      const subjComputerBarEl = document.getElementById('subjComputerBar');
+      const subjEnglishPctEl = document.getElementById('subjEnglishPct');
+      const subjEnglishBarEl = document.getElementById('subjEnglishBar');
       const themeToggleBtn = document.getElementById('themeToggle');
       const themeIconEl = document.getElementById('themeIcon');
       const themeLabelEl = document.getElementById('themeLabel');
-
-      // Modals
+      const searchInputEl = document.getElementById('searchInput');
+      const statusFilterEl = document.getElementById('statusFilter');
+      const resultsCountEl = document.getElementById('resultsCount');
       const topicModal = document.getElementById('topicModal');
       const topicModalTitle = document.getElementById('topicModalTitle');
       const modalTitleInput = document.getElementById('modalTitleInput');
@@ -1371,13 +1587,8 @@
       function applyTheme() {
         const theme = state.theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-        if (theme === 'light') {
-          themeIconEl.textContent = '\uD83C\uDF19';
-          themeLabelEl.textContent = 'Dark Mode';
-        } else {
-          themeIconEl.textContent = '\u2600\uFE0F';
-          themeLabelEl.textContent = 'Light Mode';
-        }
+        themeIconEl.innerHTML = theme === 'light' ? '&#127769;' : '&#9728;&#65039;';
+        themeLabelEl.textContent = theme === 'light' ? 'Dark Mode' : 'Light Mode';
       }
 
       function getCategoryBadgeClass(cat) {
@@ -1386,6 +1597,26 @@
         if (cat === 'Reasoning') return 'badge-reasoning';
         if (cat === 'English') return 'badge-english';
         return 'badge-mixed';
+      }
+
+      function updateCountdown() {
+        const label = (state.examLabel && state.examLabel.trim()) ? state.examLabel.trim() : 'NIMCET 2027';
+        const targetStr = state.examDateTime || '2027-06-07T09:00';
+        const examDate = new Date(targetStr);
+        const now = Date.now();
+        if (isNaN(examDate.getTime())) {
+          countdownTextEl.textContent = `${label}: Set date`;
+          return;
+        }
+        const diffMs = Math.max(0, examDate.getTime() - now);
+        if (diffMs === 0) {
+          countdownTextEl.textContent = `${label}: Today!`;
+          return;
+        }
+        const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+        const days = Math.floor(totalHours / 24);
+        const hours = totalHours % 24;
+        countdownTextEl.textContent = `${label}: ${days}d ${hours}h left`;
       }
 
       function updateDashboard() {
@@ -1398,6 +1629,7 @@
         const mastered = state.topics.filter(t => t.lectureDone && t.formulaNoted && t.patternDrilled).length;
         const patterns = state.topics.filter(t => t.patternDrilled).length;
         const lectures = state.topics.filter(t => t.lectureDone).length;
+        const needsRevCount = state.topics.filter(t => t.needsRevision).length;
 
         brandSubtitleEl.textContent = `Offline-First Class & Pattern Mastery \u2022 ${totalTopics} Topics`;
         heroPercentEl.textContent = `${pct}%`;
@@ -1407,6 +1639,8 @@
         const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
         ringProgressEl.style.strokeDashoffset = String(offset);
         linearBarFillEl.style.width = `${pct}%`;
+
+        updateCountdown();
 
         const pace = Math.max(1, parseInt(paceInputEl.value, 10) || 1);
         state.pace = pace;
@@ -1425,6 +1659,33 @@
         statMasteredEl.textContent = `${mastered} / ${totalTopics}`;
         statPatternsEl.textContent = `${patterns} / ${totalTopics}`;
         statLecturesEl.textContent = `${lectures} / ${totalTopics}`;
+        statRevisionEl.textContent = `${needsRevCount}`;
+
+        // Subject-Wise Progress Bars (topic-weighted completion for crisp balance view)
+        const calcSubjPct = (cat) => {
+          const list = state.topics.filter(t => t.category === cat);
+          if (!list.length) return 0;
+          const sum = list.reduce((acc, t) => {
+            const total = Number(t.totalClasses) || 0;
+            if (total > 0) return acc + Math.min(Number(t.done) || 0, total) / total;
+            return acc + (t.lectureDone ? 1 : 0);
+          }, 0);
+          return Math.round((sum / list.length) * 100);
+        };
+
+        const mPct = calcSubjPct('Maths');
+        const rPct = calcSubjPct('Reasoning');
+        const cPct = calcSubjPct('Computer');
+        const ePct = calcSubjPct('English');
+
+        subjMathsPctEl.textContent = `${mPct}%`;
+        subjMathsBarEl.style.width = `${mPct}%`;
+        subjReasoningPctEl.textContent = `${rPct}%`;
+        subjReasoningBarEl.style.width = `${rPct}%`;
+        subjComputerPctEl.textContent = `${cPct}%`;
+        subjComputerBarEl.style.width = `${cPct}%`;
+        subjEnglishPctEl.textContent = `${ePct}%`;
+        subjEnglishBarEl.style.width = `${ePct}%`;
       }
 
       function getFilteredTopics() {
@@ -1442,6 +1703,7 @@
           if (status === 'in-progress' && !isInProgress) return false;
           if (status === 'completed' && !t.lectureDone) return false;
           if (status === 'mastered' && !isMastered) return false;
+          if (status === 'revision' && !t.needsRevision) return false;
           if (status === 'tbd' && Number(t.totalClasses) > 0) return false;
 
           return true;
@@ -1449,6 +1711,7 @@
       }
 
       const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      const revSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
       const editSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
       const deleteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
       const noteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
@@ -1478,7 +1741,7 @@
             : `<button class="tbd-btn" type="button" data-action="edit" data-id="${t.id}">Classes: TBD &bull; + Set</button>`;
 
           return `
-            <article class="topic-card ${t.lectureDone ? 'is-complete' : ''}" data-id="${t.id}">
+            <article class="topic-card ${t.lectureDone ? 'is-complete' : ''} ${t.needsRevision ? 'needs-rev' : ''}" data-id="${t.id}">
               <div class="topic-head">
                 <div class="topic-info">
                   <span class="topic-num">${t.id}</span>
@@ -1487,6 +1750,7 @@
                     <div class="badge-row">
                       <span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
                       ${t.isGap ? '<span class="badge badge-gap">Gap / Revised</span>' : ''}
+                      ${t.needsRevision ? '<span class="badge badge-rev">Needs Revision</span>' : ''}
                     </div>
                   </div>
                 </div>
@@ -1511,6 +1775,9 @@
                   </button>
                   <button class="stage-pill ${t.patternDrilled ? 'active-pattern' : ''}" type="button" data-action="toggle-pattern" data-id="${t.id}">
                     ${checkSvg} Pattern Drilled
+                  </button>
+                  <button class="stage-pill ${t.needsRevision ? 'active-rev' : ''}" type="button" data-action="toggle-revision" data-id="${t.id}">
+                    ${revSvg} Needs Revision
                   </button>
                 </div>
 
@@ -1601,6 +1868,11 @@
           topic.patternDrilled = !topic.patternDrilled;
           saveState();
           renderAll();
+        } else if (action === 'toggle-revision') {
+          topic.needsRevision = !topic.needsRevision;
+          saveState();
+          renderAll();
+          showToast(topic.needsRevision ? 'Marked for revision' : 'Removed from revision list');
         } else if (action === 'toggle-note') {
           if (openNotes.has(id)) openNotes.delete(id);
           else openNotes.add(id);
@@ -1690,6 +1962,7 @@
             lectureDone: false,
             formulaNoted: false,
             patternDrilled: false,
+            needsRevision: false,
             note: ''
           });
           showToast('Topic added');
@@ -1707,15 +1980,39 @@
         if (e.target === resetModal) resetModal.classList.remove('open');
       });
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        const currentTheme = state.theme;
         state = buildInitialState();
-        state.theme = currentTheme;
-        openNotes.clear();
         saveState();
-        resetModal.classList.remove('open');
         paceInputEl.value = state.pace;
+        applyTheme();
         renderAll();
-        showToast('Progress reset to default');
+        resetModal.classList.remove('open');
+        showToast('All progress reset to updated defaults');
+      });
+
+      // Customize Exam Timer Modal handlers
+      countdownBtn.addEventListener('click', () => {
+        examLabelInput.value = state.examLabel || 'NIMCET 2027';
+        examDateTimeInput.value = state.examDateTime || '2027-06-07T09:00';
+        timerModal.classList.add('open');
+        examLabelInput.focus();
+      });
+      document.getElementById('cancelTimerModal').addEventListener('click', () => timerModal.classList.remove('open'));
+      timerModal.addEventListener('click', (e) => {
+        if (e.target === timerModal) timerModal.classList.remove('open');
+      });
+      document.getElementById('saveTimerModal').addEventListener('click', () => {
+        const label = examLabelInput.value.trim() || 'NIMCET 2027';
+        const dt = examDateTimeInput.value;
+        if (!dt) {
+          showToast('Please select a target date & time');
+          return;
+        }
+        state.examLabel = label;
+        state.examDateTime = dt;
+        saveState();
+        updateCountdown();
+        timerModal.classList.remove('open');
+        showToast('Exam timer updated');
       });
 
       // Export / Import JSON
@@ -1760,7 +2057,7 @@
       paceInputEl.value = state.pace || 2;
       applyTheme();
       renderAll();
-
+      setInterval(updateCountdown, 60000);
       // Inject inline Web App Manifest for standalone Home Screen installation
       try {
         const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='192' y2='192' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='52' fill='url(%23g)'/%3E%3Cpath d='M126 61H67L102 96L67 131H126' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='138' cy='54' r='9.5' fill='%23a5f3fc'/%3E%3C/svg%3E";
