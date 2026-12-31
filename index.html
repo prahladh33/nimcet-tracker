@@ -1,2082 +1,1427 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>NIMCET 2027 • Syllabus Tracker</title>
-  <!-- Mobile / PWA standalone app meta tags -->
-  <meta name="theme-color" content="#090d16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIMCET 2027 Syllabus &amp; Pattern Tracker</title>
+
+  <!-- PWA & Mobile App Install Meta Tags -->
+  <meta name="theme-color" content="#080c14" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NIMCET Tracker" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='44' y2='44' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='44' rx='13' fill='url(%23g)'/%3E%3Cpath d='M29 14H15.5L23.5 22L15.5 30H29' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='31.5' cy='12.5' r='2.2' fill='%23a5f3fc'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='180' y2='180' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='48' fill='url(%23g)'/%3E%3Cpath d='M118 57H63L96 90L63 123H118' stroke='%23ffffff' stroke-width='13' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='129' cy='51' r='9' fill='%23a5f3fc'/%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-title" content="NIMCET 2027" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M104 54L64 34 24 54l40 20 40-20z' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 62v20c0 7 10.7 13 24 13s24-6 24-13V62' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M104 54v24' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='55%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M104 54L64 34 24 54l40 20 40-20z' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M40 62v20c0 7 10.7 13 24 13s24-6 24-13V62' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M104 54v24' fill='none' stroke='%2306131f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22NIMCET%202027%20Syllabus%20%26%20Pattern%20Tracker%22%2C%22short_name%22%3A%22NIMCET%202027%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080c14%22%2C%22theme_color%22%3A%22%23080c14%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520128%2520128'%253E%253Cdefs%253E%253ClinearGradient%2520id%3D'g'%2520x1%3D'0%2525'%2520y1%3D'0%2525'%2520x2%3D'100%2525'%2520y2%3D'100%2525'%253E%253Cstop%2520offset%3D'0%2525'%2520stop-color%3D'%252338bdf8'%2F%253E%253Cstop%2520offset%3D'55%2525'%2520stop-color%3D'%2523818cf8'%2F%253E%253Cstop%2520offset%3D'100%2525'%2520stop-color%3D'%252334d399'%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D'128'%2520height%3D'128'%2520rx%3D'28'%2520fill%3D'url(%2523g)'%2F%253E%253Cpath%2520d%3D'M104%252054L64%252034%252024%252054l40%252020%252040-20z'%2520fill%3D'none'%2520stroke%3D'%252306131f'%2520stroke-width%3D'8'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M40%252062v20c0%25207%252010.7%252013%252024%252013s24-6%252024-13V62'%2520fill%3D'none'%2520stroke%3D'%252306131f'%2520stroke-width%3D'8'%2520stroke-linecap%3D'round'%2520stroke-linejoin%3D'round'%2F%253E%253Cpath%2520d%3D'M104%252054v24'%2520fill%3D'none'%2520stroke%3D'%252306131f'%2520stroke-width%3D'8'%2520stroke-linecap%3D'round'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.16), transparent 36%),
-                     radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.14), transparent 34%),
-                     radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 40%),
-                     #090d16;
-      --surface: rgba(15, 23, 42, 0.78);
-      --surface-solid: #0f172a;
-      --surface-elevated: rgba(30, 41, 59, 0.72);
-      --surface-hover: rgba(51, 65, 85, 0.55);
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #080c14;
+      --surface: #0f1623;
+      --surface-elevated: #162033;
+      --surface-hover: #1e2a42;
+      --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f8fafc;
+      --text: #e2e8f0;
       --text-muted: #94a3b8;
-      --text-soft: #cbd5e1;
-      --accent: #6366f1;
-      --accent-2: #06b6d4;
-      --accent-glow: rgba(99, 102, 241, 0.28);
-      --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --info: #38bdf8;
-      --info-bg: rgba(56, 189, 248, 0.14);
-      --purple: #818cf8;
-      --purple-bg: rgba(129, 140, 248, 0.14);
-      --warning: #f59e0b;
-      --warning-bg: rgba(245, 158, 11, 0.14);
-      --danger: #f43f5e;
-      --danger-bg: rgba(244, 63, 94, 0.14);
-      --shadow-lg: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
-      --shadow-sm: 0 8px 24px -10px rgba(0, 0, 0, 0.4);
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --radius-sm: 8px;
+      --text-soft: #f8fafc;
+      --sky: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --orange: #fb923c;
+      --rose: #f472b6;
     }
 
-    [data-theme="light"] {
-      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.10), transparent 38%),
-                     radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.10), transparent 36%),
-                     #f1f5f9;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-elevated: rgba(241, 245, 249, 0.92);
-      --surface-hover: rgba(226, 232, 240, 0.85);
-      --border: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #334155;
-      --accent: #4f46e5;
-      --accent-2: #0891b2;
-      --accent-glow: rgba(79, 70, 229, 0.20);
-      --success: #059669;
-      --success-bg: rgba(5, 150, 105, 0.12);
-      --info: #0284c7;
-      --info-bg: rgba(2, 132, 199, 0.12);
-      --purple: #4f46e5;
-      --purple-bg: rgba(79, 70, 229, 0.12);
-      --warning: #d97706;
-      --warning-bg: rgba(217, 119, 6, 0.12);
-      --danger: #e11d48;
-      --danger-bg: rgba(225, 29, 72, 0.12);
-      --shadow-lg: 0 20px 45px -18px rgba(15, 23, 42, 0.14);
-      --shadow-sm: 0 8px 20px -12px rgba(15, 23, 42, 0.10);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg-gradient);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(56, 189, 248, 0.13), transparent 34%),
+        radial-gradient(circle at 92% 6%, rgba(129, 140, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 96%, rgba(52, 211, 153, 0.08), transparent 42%);
       background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
       color: var(--text);
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
+    .glass-card {
+      background: linear-gradient(165deg, rgba(20, 29, 48, 0.92) 0%, rgba(11, 16, 28, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.34);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 24px rgba(56, 189, 248, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
 
-    .app {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    /* Full-card highlight when Needs Revision is active */
+    .glass-card.revision-alert {
+      background: linear-gradient(165deg, rgba(76, 16, 26, 0.88) 0%, rgba(36, 10, 16, 0.95) 100%);
+      border: 1.5px solid rgba(248, 113, 113, 0.78);
+      box-shadow: 0 14px 38px rgba(239, 68, 68, 0.24), inset 0 1px 0 rgba(254, 202, 202, 0.18);
+    }
+    .glass-card.revision-alert:hover {
+      border-color: #f87171;
+      box-shadow: 0 18px 44px rgba(239, 68, 68, 0.34), inset 0 1px 0 rgba(254, 202, 202, 0.24);
     }
 
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .revision-badge {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      animation: pulseRed 2s ease-in-out infinite;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
+    .status-pill.active-revision {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #f87171;
+      color: #fecaca;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
     }
 
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      display: block;
-      filter: drop-shadow(0 8px 18px var(--accent-glow));
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand:hover .brand-logo {
-      transform: scale(1.06) rotate(-2deg);
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2.5px); }
-    }
-
-    @keyframes logoPulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.45); }
-    }
-
-    .logo-live {
-      animation: logoFloat 3.6s ease-in-out infinite;
-    }
-
-    .logo-dot {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: logoPulseDot 2.2s ease-in-out infinite;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .countdown-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.14));
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 6px 18px -8px var(--accent-glow);
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .countdown-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .countdown-edit-icon {
-      width: 12px;
-      height: 12px;
-      opacity: 0.7;
-      margin-left: 2px;
-    }
-
-    .countdown-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 8px var(--accent-2);
-      animation: logoPulseDot 2s ease-in-out infinite;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .brand-text span {
-      display: block;
-      margin-top: 2px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .app-input {
+      background-color: rgba(8, 12, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: var(--text-soft);
+      border-radius: 12px;
       padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .theme-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Glass Panels (kept crisp for smooth 60fps scrolling) */
-    .panel {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-    }
-
-    /* Hero Dashboard */
-    .hero {
-      padding: 22px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 132px;
-      height: 132px;
-      flex-shrink: 0;
-    }
-
-    .ring-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--surface-elevated);
-      stroke-width: 10;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: url(#ringGradient);
-      stroke-width: 10;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      pointer-events: none;
-    }
-
-    .ring-percent {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-
-    .ring-label {
-      margin-top: 4px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .hero-main {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-count {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-
-    .hero-count span {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-left: 4px;
-    }
-
-    .left-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--info-bg);
-      color: var(--info);
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .linear-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-elevated);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .linear-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .pace-bar {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: var(--radius-md);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-soft);
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .pace-input {
-      width: 56px;
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      font-weight: 700;
-      text-align: center;
-      font-size: 0.82rem;
-    }
-
-    .pace-input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
-    }
-
-    .stat-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      font-weight: 500;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .dot-green { background: var(--success); }
-    .dot-cyan { background: var(--info); }
-    .dot-purple { background: var(--purple); }
-    .dot-amber { background: var(--warning); }
-
-    /* Subject-Wise Progress Bars */
-    .subject-bars {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .subj-item {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .subj-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .subj-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      overflow: hidden;
-    }
-
-    .subj-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Controls Panel */
-    .controls {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .controls-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .search-wrap svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 12px 10px 38px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .status-select {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .status-select:focus {
-      border-color: var(--accent);
-    }
-
-    .subj-maths { background: linear-gradient(90deg, #6366f1, #818cf8); }
-    .subj-reasoning { background: linear-gradient(90deg, #10b981, #34d399); }
-    .subj-computer { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
-    .subj-english { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-
-    /* Topic List & Cards (no per-card backdrop-filter to eliminate mobile lag) */
-    .topic-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .topic-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-      content-visibility: auto;
-      contain-intrinsic-size: 160px;
-    }
-
-    .topic-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .topic-card.is-complete {
-      border-color: rgba(16, 185, 129, 0.42);
-    }
-
-    .topic-card.needs-rev {
-      border-color: rgba(245, 158, 11, 0.5);
+    .app-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
 
     .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      color: #06131f;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 10px 15px;
-      border-radius: var(--radius-md);
-      border: none;
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      color: #ffffff;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 20px -6px var(--accent-glow);
-      transition: all 0.18s ease;
-      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { transform: scale(0.97); }
 
     .btn-ghost {
+      background-color: rgba(22, 32, 51, 0.82);
+      color: var(--text);
+      font-weight: 600;
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+      background-color: rgba(30, 42, 66, 0.95);
+    }
+
+    .tab-btn {
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 22, 35, 0.8);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text-soft); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      color: #06131f;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .chip-filter {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 22, 35, 0.75);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip-filter:hover { color: var(--text-soft); border-color: var(--border-strong); }
+    .chip-filter.active {
+      background-color: rgba(56, 189, 248, 0.16);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background-color: rgba(8, 12, 20, 0.9);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #38bdf8, #818cf8);
+      transition: width 0.28s ease;
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-soft);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: rgba(244, 63, 94, 0.25);
-    }
-
-    .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.22);
-      color: var(--danger);
-    }
-
-    .controls-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chip-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .chip.active {
-      background: rgba(99, 102, 241, 0.18);
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .results-count {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .topic-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .topic-info {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .topic-num {
-      min-width: 28px;
-      height: 28px;
-      padding: 0 7px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background-color: rgba(8, 12, 20, 0.6);
       color: var(--text-muted);
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .topic-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .topic-title {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--text);
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .badge-maths { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; }
-    .badge-computer { background: rgba(6, 182, 212, 0.16); color: #67e8f9; }
-    .badge-reasoning { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .badge-english { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .badge-mixed { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
-    .badge-gap { background: var(--warning-bg); color: var(--warning); border: 1px dashed rgba(245, 158, 11, 0.35); }
-    .badge-rev { background: rgba(245, 158, 11, 0.18); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.38); }
-    [data-theme="light"] .badge-maths { color: #4338ca; }
-    [data-theme="light"] .badge-computer { color: #0e7490; }
-    [data-theme="light"] .badge-reasoning { color: #047857; }
-    [data-theme="light"] .badge-english { color: #b45309; }
-    [data-theme="light"] .badge-mixed { color: #be123c; }
-
-    /* Topic Right Actions (Counter + Edit) */
-    .topic-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .cnt-group {
-      display: inline-flex;
-      align-items: center;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      overflow: hidden;
-    }
-
-    .cnt-btn {
-      width: 30px;
-      height: 30px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .cnt-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-    }
-
-    .cnt-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .cnt-display {
-      padding: 0 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      min-width: 52px;
-      text-align: center;
-    }
-
-    .tbd-btn {
-      height: 30px;
-      padding: 0 10px;
-      border-radius: var(--radius-sm);
-      border: 1px dashed rgba(245, 158, 11, 0.5);
-      background: var(--warning-bg);
-      color: var(--warning);
-      font-size: 0.75rem;
-      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
-
-    .tbd-btn:hover {
-      background: rgba(245, 158, 11, 0.22);
+    .status-pill:hover {
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--text-soft);
+    }
+    .status-pill.active-lecture {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: #34d399;
+      color: #34d399;
+    }
+    .status-pill.active-formula {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .status-pill.active-pattern {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: #818cf8;
+      color: #c7d2fe;
+    }
+    .status-pill.active-peek {
+      background: rgba(244, 114, 182, 0.16);
+      border-color: #f472b6;
+      color: #f9a8d4;
     }
 
-    .icon-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-      background: var(--surface-hover);
-    }
-
-    .icon-btn svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    .icon-btn.delete-btn:hover {
-      border-color: rgba(244, 63, 94, 0.45);
-      color: var(--danger);
-      background: var(--danger-bg);
-    }
-
-    /* Card progress strip */
-    .card-progress {
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--surface-elevated);
-      overflow: hidden;
-    }
-
-    .card-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .topic-card.is-complete .card-progress-fill {
-      background: var(--success);
-    }
-
-    /* 3-Stage Mastery Pills */
-    .stages-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stages {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .stage-pill {
+    .book-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text-muted);
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background-color: rgba(22, 32, 51, 0.85);
+      color: var(--text);
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .stage-pill svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      opacity: 0.45;
-    }
-
-    .stage-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .stage-pill.active-lecture {
-      background: var(--purple-bg);
-      border-color: rgba(129, 140, 248, 0.45);
-      color: var(--purple);
-    }
-
-    .stage-pill.active-formula {
-      background: var(--info-bg);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: var(--info);
-    }
-
-    .stage-pill.active-pattern {
-      background: var(--success-bg);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: var(--success);
-    }
-
-    .stage-pill.active-rev {
-      background: var(--warning-bg);
-      border-color: rgba(245, 158, 11, 0.5);
-      color: var(--warning);
-    }
-
-    .stage-pill.active-lecture svg,
-    .stage-pill.active-formula svg,
-    .stage-pill.active-pattern svg,
-    .stage-pill.active-rev svg {
-      opacity: 1;
-    }
-
-    /* Note Toggle & Drawer */
-    .note-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .note-toggle-btn:hover,
-    .note-toggle-btn.has-note {
-      border-color: var(--border-strong);
-      color: var(--text-soft);
-      background: var(--surface-elevated);
+    .book-pill:hover { border-color: var(--sky); color: var(--sky); }
+    .book-pill.done {
+      background-color: rgba(52, 211, 153, 0.15);
+      border-color: var(--emerald);
+      color: var(--emerald);
     }
 
-    .note-toggle-btn svg {
-      width: 13px;
-      height: 13px;
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
     }
 
-    .note-drawer {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .note-drawer.open {
-      display: flex;
-    }
-
-    .note-drawer label {
-      font-size: 0.72rem;
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background-color: var(--surface-elevated);
+      color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
       font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .note-textarea {
-      width: 100%;
-      min-height: 76px;
-      resize: vertical;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface-solid);
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--text);
-    }
-
-    .note-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Footer Bar */
-    .footer-bar {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(6px);
+      background: rgba(4, 7, 13, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
+      z-index: 1000;
     }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 4px; }
 
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    /* Mobile-friendly scrollbar hiding for horizontal chip bars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .modal h2 {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .modal p {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .field input,
-    .field select {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
-      font-size: 0.86rem;
-      color: var(--text);
-    }
-
-    .field input:focus,
-    .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 680px) {
-      .hero {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-      .hero-top {
-        justify-content: center;
-      }
-      .pace-bar {
-        justify-content: center;
-        margin: 0 auto;
-      }
-      .stat-row {
-        justify-content: center;
-      }
-      .subject-bars {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-      }
-      .stages-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    @media (max-width: 639px) {
+      .tab-btn { padding: 9px 10px; font-size: 0.82rem; justify-content: center; }
+      .status-pill { padding: 7px 10px; font-size: 0.74rem; justify-content: center; }
+      .btn-ghost { font-size: 0.75rem; }
     }
   </style>
 </head>
-<body>
-  <div class="app">
-    <!-- Header -->
-    <header class="topbar">
-      <div class="brand">
-        <!-- Live animated geometric SVG emblem -->
-        <svg class="brand-logo logo-live" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#6366f1" />
-              <stop offset="100%" stop-color="#06b6d4" />
-            </linearGradient>
-            <linearGradient id="logoGloss" x1="22" y1="0" x2="22" y2="20" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <rect width="44" height="44" rx="13" fill="url(#logoGrad)" />
-          <rect x="1" y="1" width="42" height="20" rx="12" fill="url(#logoGloss)" />
-          <path d="M29 14H15.5L23.5 22L15.5 30H29" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle class="logo-dot" cx="31.5" cy="12.5" r="2.4" fill="#a5f3fc" />
-        </svg>
-        <div class="brand-text">
-          <h1>NIMCET 2027 &bull; Syllabus Tracker</h1>
-          <span id="brandSubtitle">Offline-First Class &amp; Pattern Mastery &bull; 64 Topics</span>
+<body class="p-2.5 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-3.5 sm:space-y-5">
+
+    <!-- Header Dashboard -->
+    <header class="glass-card p-3.5 sm:p-6 space-y-3.5 sm:space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%); box-shadow: 0 8px 24px rgba(56, 189, 248, 0.32);">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="#06131f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+              <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+              <path d="M22 10v6"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight" style="color: var(--text-soft);">NIMCET <span style="color: var(--sky);">2027</span></h1>
+            <p class="text-[11px] sm:text-sm" style="color: var(--text-muted);">Syllabus, Pattern Drills &amp; Books Workspace</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div class="btn-ghost cursor-default tabular-nums !px-2.5 !py-1.5 text-[11px] sm:text-xs whitespace-nowrap" title="Live total hours remaining until your target exam">
+            <span class="live-dot shrink-0"></span>
+            <span id="liveHoursCountdown" class="truncate">Live: --h --m --s left</span>
+          </div>
+          <button id="countdownBtn" type="button" class="btn-ghost !px-2.5 !py-1.5 text-[11px] sm:text-xs whitespace-nowrap" title="Click to change target exam year/date (2027, 2028, etc.)">
+            <span style="color: var(--sky);">&#9201;</span>
+            <span id="countdownText" class="truncate">NIMCET 2027: --d --h left</span>
+          </button>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button id="countdownBtn" class="countdown-pill" type="button" title="Click to customize exam date & time">
-          <span class="countdown-dot"></span>
-          <span id="countdownText">NIMCET 2027: --d --h</span>
-          <svg class="countdown-edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-          </svg>
-        </button>
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">
-          <span id="themeIcon">&#9728;&#65039;</span>
-          <span id="themeLabel">Light Mode</span>
-        </button>
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+        <div class="p-2.5 sm:p-3.5 rounded-xl" style="background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border);">
+          <div class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">Classes Completed</div>
+          <div class="text-base sm:text-xl font-extrabold mt-0.5 tabular-nums" style="color: var(--sky);" id="statClasses">0 / 239</div>
+        </div>
+        <div class="p-2.5 sm:p-3.5 rounded-xl" style="background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border);">
+          <div class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">Overall Progress</div>
+          <div class="text-base sm:text-xl font-extrabold mt-0.5 tabular-nums" style="color: var(--emerald);" id="statPct">0%</div>
+        </div>
+        <div class="p-2.5 sm:p-3.5 rounded-xl" style="background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border);">
+          <div class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">Entire Books Done</div>
+          <div class="text-base sm:text-xl font-extrabold mt-0.5 tabular-nums" style="color: var(--indigo);" id="statBooks">0 / 14</div>
+        </div>
+        <div class="p-2.5 sm:p-3.5 rounded-xl" style="background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border);">
+          <div class="text-[11px] sm:text-xs font-medium" style="color: var(--text-muted);">Remaining Classes</div>
+          <div class="text-base sm:text-xl font-extrabold mt-0.5 tabular-nums" style="color: var(--orange);" id="statRemaining">239</div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="overallBar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <!-- Daily Study Streak & Target -->
+      <div class="p-3 sm:p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3" style="background: rgba(8, 12, 20, 0.65); border: 1px solid var(--border);">
+        <div class="flex items-center justify-between gap-2 sm:hidden">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0" style="background: rgba(251, 146, 60, 0.16); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35);">
+            <span>&#128293;</span>
+            <span id="streakTextMobile">0-day streak</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[11px] font-semibold" style="color: var(--text-muted);">Goal:</span>
+            <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
+              <button id="goalDecBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Decrease daily goal">&minus;</button>
+              <span id="goalValueTextMobile" class="px-1.5 text-xs font-extrabold tabular-nums" style="color: var(--text-soft);">3</span>
+              <button id="goalIncBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Increase daily goal">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0" id="streakBadge" style="background: rgba(251, 146, 60, 0.16); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35);">
+            <span>&#128293;</span>
+            <span id="streakText">0-day streak</span>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold" style="color: var(--text-soft);">Today's Goal</span>
+              <span class="font-bold tabular-nums" id="dailyProgressText" style="color: var(--sky);">0 / 3 classes</span>
+            </div>
+            <div class="progress-track !h-2">
+              <div id="dailyBar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+          <span class="text-[11px] font-semibold mr-1" style="color: var(--text-muted);">Goal:</span>
+          <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
+            <button id="goalDecBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Decrease daily goal">&minus;</button>
+            <span id="goalValueText" class="px-2 text-xs font-extrabold tabular-nums" style="color: var(--text-soft);">3</span>
+            <button id="goalIncBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Increase daily goal">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-0.5">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button id="tabChaptersBtn" type="button" class="tab-btn active inline-flex items-center gap-1.5 sm:gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Chapters (64)</span>
+          </button>
+          <button id="tabBooksBtn" type="button" class="tab-btn inline-flex items-center gap-1.5 sm:gap-2">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>Books (<span id="tabBooksCount">0/14</span>)</span>
+          </button>
+        </div>
+        <div class="text-[11px] sm:text-xs font-semibold text-center sm:text-right" style="color: var(--text-muted);" id="heroSummary">0 / 239 Classes &bull; 0 / 14 Books</div>
       </div>
     </header>
 
-    <!-- Hero Progress Dashboard -->
-    <section class="panel hero" aria-label="Overall progress">
-      <div class="ring-wrap">
-        <svg class="ring-svg" viewBox="0 0 120 120">
-          <defs>
-            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6366f1" />
-              <stop offset="100%" stop-color="#06b6d4" />
-            </linearGradient>
-          </defs>
-          <circle class="ring-bg" cx="60" cy="60" r="50" />
-          <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
-        </svg>
-        <div class="ring-center">
-          <div id="heroPercent" class="ring-percent">0%</div>
-          <div class="ring-label">Completed</div>
+    <!-- CHAPTERS VIEW -->
+    <main id="chaptersView" class="space-y-3 sm:space-y-4">
+      <div class="glass-card p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div class="flex flex-row gap-2">
+          <input id="searchInput" type="text" class="app-input flex-1 !py-2 text-sm" placeholder="Search chapter or topic..." />
+          <button id="addTopicBtn" type="button" class="btn-primary shrink-0 !px-3.5 !py-2 whitespace-nowrap">+ Add</button>
         </div>
+        <div id="categoryChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="statusChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
       </div>
 
-      <div class="hero-main">
-        <div class="hero-top">
-          <div class="hero-count">
-            <strong id="completedClasses">0 / 239</strong><span>Classes</span>
-          </div>
-          <div id="classesLeftBadge" class="left-pill">239 classes left</div>
-        </div>
-
-        <div class="linear-track">
-          <div id="linearBarFill" class="linear-fill"></div>
-        </div>
-
-        <div class="pace-bar">
-          <span>Pace:</span>
-          <input id="paceInput" class="pace-input" type="number" min="1" max="20" value="2" aria-label="Classes per day" />
-          <span>classes/day &rarr; <strong id="etaText">Est. Completion: ~120 days</strong> <span id="etaDate" style="color:var(--text-muted)"></span></span>
-        </div>
-
-        <div class="stat-row">
-          <div class="stat-pill"><span class="dot dot-green"></span> Mastered: <strong id="statMastered">0 / 64</strong></div>
-          <div class="stat-pill"><span class="dot dot-cyan"></span> Patterns: <strong id="statPatterns">0 / 64</strong></div>
-          <div class="stat-pill"><span class="dot dot-purple"></span> Lectures: <strong id="statLectures">0 / 64</strong></div>
-          <div class="stat-pill"><span class="dot dot-amber"></span> Revision: <strong id="statRevision">0</strong></div>
-        </div>
-
-        <div class="subject-bars" aria-label="Subject-wise progress">
-          <div class="subj-item">
-            <div class="subj-meta"><span>Maths</span><span id="subjMathsPct">0%</span></div>
-            <div class="subj-track"><div id="subjMathsBar" class="subj-fill subj-maths"></div></div>
-          </div>
-          <div class="subj-item">
-            <div class="subj-meta"><span>Reasoning</span><span id="subjReasoningPct">0%</span></div>
-            <div class="subj-track"><div id="subjReasoningBar" class="subj-fill subj-reasoning"></div></div>
-          </div>
-          <div class="subj-item">
-            <div class="subj-meta"><span>Computer</span><span id="subjComputerPct">0%</span></div>
-            <div class="subj-track"><div id="subjComputerBar" class="subj-fill subj-computer"></div></div>
-          </div>
-          <div class="subj-item">
-            <div class="subj-meta"><span>English</span><span id="subjEnglishPct">0%</span></div>
-            <div class="subj-track"><div id="subjEnglishBar" class="subj-fill subj-english"></div></div>
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1" style="color: var(--text-muted);">
+        <span id="resultsCount">Showing 64 of 64 topics</span>
+        <span>Tip: Checking a book inside a chapter marks it done <strong>only for that chapter</strong></span>
       </div>
+
+      <div id="topicList" class="space-y-3"></div>
+    </main>
+
+    <!-- BOOKS VIEW -->
+    <section id="booksView" class="hidden space-y-4">
+      <div class="glass-card p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold" style="color: var(--text-soft);">My NIMCET Books Library</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Track entire books separately from per-chapter completion. Add, edit, or delete anytime.</p>
+          </div>
+          <button id="addBookBtn" type="button" class="btn-primary shrink-0">+ Add Book</button>
+        </div>
+        <div class="flex flex-row gap-2">
+          <input id="bookSearchInput" type="text" class="app-input flex-1 !py-2 text-sm" placeholder="Search book name or author..." />
+        </div>
+        <div id="bookCategoryChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <div id="booksList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- Search & Filter Controls -->
-    <section class="panel controls" aria-label="Filter topics">
-      <div class="controls-top">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-          <input id="searchInput" class="search-input" type="text" placeholder="Search topics (e.g. Calculus, Matrix, Logic Gates)..." />
-        </div>
-
-        <select id="statusFilter" class="status-select" aria-label="Filter by status">
-          <option value="all">Status: All</option>
-          <option value="pending">Status: Pending</option>
-          <option value="in-progress">Status: In Progress</option>
-          <option value="completed">Status: Lecture Done</option>
-          <option value="mastered">Status: Mastered (3/3)</option>
-          <option value="revision">Status: Needs Revision</option>
-          <option value="tbd">Status: TBD Classes</option>
-        </select>
-
-        <button id="openAddModalBtn" class="btn-primary" type="button">+ Add Topic</button>
-      </div>
-
-      <div class="controls-bottom">
-        <div id="categoryChips" class="chip-row">
-          <button class="chip active" data-cat="All" type="button">All</button>
-          <button class="chip" data-cat="Maths" type="button">Maths</button>
-          <button class="chip" data-cat="Computer" type="button">Computer</button>
-          <button class="chip" data-cat="Reasoning" type="button">Reasoning</button>
-          <button class="chip" data-cat="English" type="button">English</button>
-          <button class="chip" data-cat="Mixed / Test" type="button">Mixed / Test</button>
-        </div>
-        <span id="resultsCount" class="results-count">Showing 64 of 64 topics</span>
-      </div>
-    </section>
-
-    <!-- Topics List -->
-    <main id="topicList" class="topic-list"></main>
-
-    <!-- Footer Backup Bar -->
-    <footer class="panel footer-bar">
-      <span>Auto-saved locally in your browser &bull; Updated from your JMA Batch 2027 PDF (Oct 2025 – Dec 2026)</span>
-      <div class="footer-actions">
-        <button id="exportBtn" class="btn-ghost" type="button">Export JSON</button>
-        <button id="importBtn" class="btn-ghost" type="button">Import JSON</button>
-        <input id="importFile" type="file" accept=".json,application/json" style="display:none" />
-        <button id="openResetBtn" class="btn-ghost btn-danger" type="button">Reset</button>
+    <!-- Footer Controls -->
+    <footer class="glass-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="color: var(--text-muted);">
+      <div>Auto-saved locally in your browser (<code style="color: var(--sky);">localStorage</code>)</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="exportBtn" type="button" class="btn-ghost">Export JSON</button>
+        <label class="btn-ghost cursor-pointer mb-0">
+          Import JSON
+          <input id="importInput" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="resetBtn" type="button" class="btn-ghost" style="border-color: rgba(251, 146, 60, 0.45); color: var(--orange);">Reset</button>
       </div>
     </footer>
   </div>
 
-  <!-- Add / Edit Topic Modal -->
-  <div id="topicModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="topicModalTitle">
-    <div class="modal">
-      <h2 id="topicModalTitle">Add Topic</h2>
-      <div class="field">
-        <label for="modalTitleInput">Topic Title</label>
-        <input id="modalTitleInput" type="text" placeholder="e.g. Binomial Theorem & Finite Sums" />
+  <!-- Book Modal -->
+  <div id="bookModal" class="modal-backdrop">
+    <div class="glass-card p-5 w-full max-w-md space-y-4" style="background: var(--surface);">
+      <h3 id="bookModalTitle" class="text-lg font-bold" style="color: var(--text-soft);">Add New Book</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Book Name</label>
+          <input id="bookTitleInput" type="text" class="app-input" placeholder="e.g. Self Scorer Vol 1" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Author / Publisher</label>
+          <input id="bookAuthorInput" type="text" class="app-input" placeholder="e.g. UBD1960" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Subject Category</label>
+          <select id="bookCatInput" class="app-input">
+            <option value="Mathematics">Mathematics</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="Computer">Computer</option>
+            <option value="English">English</option>
+            <option value="All-in-One">All-in-One</option>
+          </select>
+        </div>
       </div>
-      <div class="field">
-        <label for="modalCategoryInput">Category</label>
-        <select id="modalCategoryInput">
-          <option value="Maths">Maths</option>
-          <option value="Computer">Computer</option>
-          <option value="Reasoning">Reasoning</option>
-          <option value="English">English</option>
-          <option value="Mixed / Test">Mixed / Test</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="modalClassesInput">Total Classes (leave 0 for TBD)</label>
-        <input id="modalClassesInput" type="number" min="0" max="100" value="0" />
-      </div>
-      <div class="modal-actions">
-        <button id="cancelTopicModal" class="btn-ghost" type="button">Cancel</button>
-        <button id="saveTopicModal" class="btn-primary" type="button">Save</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Reset Confirmation Modal -->
-  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal">
-      <h2 id="resetModalTitle">Reset All Progress?</h2>
-      <p>This will clear all logged classes, mastery stages, notes, and custom topics, restoring the default 64-topic list with your organized revision classes.</p>
-      <div class="modal-actions">
-        <button id="cancelResetBtn" class="btn-ghost" type="button">Cancel</button>
-        <button id="confirmResetBtn" class="btn-ghost btn-danger" type="button">Yes, Reset</button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelBookBtn" type="button" class="btn-ghost">Cancel</button>
+        <button id="saveBookBtn" type="button" class="btn-primary">Save Book</button>
       </div>
     </div>
   </div>
 
-  <!-- Customize Exam Timer Modal -->
-  <div id="timerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
-    <div class="modal">
-      <h2 id="timerModalTitle">Customize Exam Timer</h2>
-      <p>Set your target exam label, date, and time (for example, switch between NIMCET 2027 and NIMCET 2028 anytime).</p>
-      <div class="field">
-        <label for="examLabelInput">Exam Label</label>
-        <input id="examLabelInput" type="text" placeholder="e.g. NIMCET 2027" />
+  <!-- Topic Modal -->
+  <div id="topicModal" class="modal-backdrop">
+    <div class="glass-card p-5 w-full max-w-md space-y-4" style="background: var(--surface);">
+      <h3 id="topicModalTitle" class="text-lg font-bold" style="color: var(--text-soft);">Add Topic</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Topic Name</label>
+          <input id="topicNameInput" type="text" class="app-input" placeholder="e.g. Vectors &amp; 3D Geometry" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Category</label>
+            <select id="topicCatInput" class="app-input">
+              <option value="Mathematics">Mathematics</option>
+              <option value="Reasoning">Reasoning</option>
+              <option value="Computer">Computer</option>
+              <option value="English">English</option>
+              <option value="Mixed / Test">Mixed / Test</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Total Classes</label>
+            <input id="topicTotalInput" type="number" min="0" class="app-input" placeholder="0" />
+          </div>
+        </div>
       </div>
-      <div class="field">
-        <label for="examDateTimeInput">Target Date &amp; Time</label>
-        <input id="examDateTimeInput" type="datetime-local" />
-      </div>
-      <div class="modal-actions">
-        <button id="cancelTimerModal" class="btn-ghost" type="button">Cancel</button>
-        <button id="saveTimerModal" class="btn-primary" type="button">Save Timer</button>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelTopicBtn" type="button" class="btn-ghost">Cancel</button>
+        <button id="saveTopicBtn" type="button" class="btn-primary">Save Topic</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Countdown Modal -->
+  <div id="timerModal" class="modal-backdrop">
+    <div class="glass-card p-5 w-full max-w-sm space-y-4" style="background: var(--surface);">
+      <h3 class="text-lg font-bold" style="color: var(--text-soft);">Set Exam Countdown</h3>
+      <div class="flex flex-wrap gap-2">
+        <button id="preset2027Btn" type="button" class="btn-ghost !py-1.5 !px-3 text-xs">NIMCET 2027</button>
+        <button id="preset2028Btn" type="button" class="btn-ghost !py-1.5 !px-3 text-xs">NIMCET 2028</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Exam Label</label>
+          <input id="timerLabelInput" type="text" class="app-input" placeholder="NIMCET 2027" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Date &amp; Time</label>
+          <input id="timerDateInput" type="datetime-local" class="app-input" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelTimerBtn" type="button" class="btn-ghost">Cancel</button>
+        <button id="saveTimerBtn" type="button" class="btn-primary">Save Timer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="glass-card p-5 w-full max-w-sm space-y-4" style="background: var(--surface);">
+      <h3 class="text-lg font-bold" style="color: var(--orange);">Reset All Progress?</h3>
+      <p class="text-sm" style="color: var(--text-muted);">This restores the default 64 topics (239 classes) and 14 books, clearing your checked-off progress and custom notes.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="btn-ghost">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="btn-primary" style="background: var(--orange); color: #06131f;">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completed Chapters for Book Modal -->
+  <div id="bookChaptersModal" class="modal-backdrop">
+    <div class="glass-card p-5 w-full max-w-md space-y-4" style="background: var(--surface);">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="bookChaptersModalTitle" class="text-lg font-bold" style="color: var(--text-soft);">Completed Chapters</h3>
+          <p class="text-xs" style="color: var(--text-muted);">Chapters where you marked this book as done</p>
+        </div>
+        <button id="closeBookChaptersBtn" type="button" class="btn-ghost !px-2.5 !py-1">&times;</button>
+      </div>
+      <div id="bookChaptersList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+      <div class="flex justify-end pt-1">
+        <button id="doneBookChaptersBtn" type="button" class="btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'nimcet_2027_tracker_v3';
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 50;
+      const STORAGE_KEY = 'nimcet_2027_tracker_v5_aurora';
 
-      // 30 Original Scheduled Topics (131 classes) + Updated PDF Class Counts (May–Dec 2026) + Individual Organized Revision Chapters + Remaining Syllabus Gaps
-      const DEFAULT_TOPICS = [
-        { id: 1, title: 'Set Theory & Series Completion', totalClasses: 7, category: 'Mixed / Test' },
-        { id: 2, title: 'Relation', totalClasses: 2, category: 'Maths' },
-        { id: 3, title: 'Function', totalClasses: 4, category: 'Maths' },
-        { id: 4, title: 'Progression (Sequence & Series) AP, GP, HP & Problem on Age', totalClasses: 12, category: 'Mixed / Test' },
-        { id: 5, title: 'Test Paper Analysis & Problem on Number', totalClasses: 2, category: 'Mixed / Test' },
-        { id: 6, title: 'Logical Venn Diagram', totalClasses: 1, category: 'Reasoning' },
-        { id: 7, title: 'Trigonometry Ratio & Identities', totalClasses: 10, category: 'Maths' },
-        { id: 8, title: 'Inverse Trigonometry & Pipes & Cisterns & Time & Work', totalClasses: 4, category: 'Mixed / Test' },
-        { id: 9, title: 'Trigonometric Equations & Computer: Number System', totalClasses: 2, category: 'Mixed / Test' },
-        { id: 10, title: 'Exponential Series & Computer: Boolean', totalClasses: 3, category: 'Mixed / Test' },
-        { id: 11, title: 'Logarithm Series', totalClasses: 3, category: 'Maths' },
-        { id: 12, title: 'Calculus: Limit & Computer Class Complements', totalClasses: 7, category: 'Mixed / Test' },
-        { id: 13, title: 'Continuity & Differentiability & Computer: Signed & Unsigned Binary', totalClasses: 5, category: 'Mixed / Test' },
-        { id: 14, title: 'Probability & Statistics & Puzzle Test', totalClasses: 7, category: 'Mixed / Test' },
-        { id: 15, title: 'Probability Distribution', totalClasses: 1, category: 'Maths' },
-        { id: 16, title: 'Poisson Distribution & Mathematical Expectation', totalClasses: 2, category: 'Maths' },
-        { id: 17, title: 'Algebra: Matrix & Determinant', totalClasses: 7, category: 'Maths' },
-        { id: 18, title: 'Floating Point Representation', totalClasses: 1, category: 'Computer' },
-        { id: 19, title: 'Logic Gates', totalClasses: 1, category: 'Computer' },
-        { id: 20, title: 'Differentiation, Partial Differentiation & Rate of Change', totalClasses: 5, category: 'Maths' },
-        { id: 21, title: 'Computer: Digital Logic (Codes)', totalClasses: 1, category: 'Computer' },
-        { id: 22, title: 'Permutation & Combination, Coding-Decoding, Blood Relation & Ratio-Proportion', totalClasses: 13, category: 'Mixed / Test' },
-        { id: 23, title: 'Direction Sense Test', totalClasses: 1, category: 'Reasoning' },
-        { id: 24, title: 'Tangent & Normal', totalClasses: 3, category: 'Maths' },
-        { id: 25, title: 'Calculus: Indefinite Integral', totalClasses: 6, category: 'Maths' },
-        { id: 26, title: 'Important Class: Digital Logic Flip-Flop', totalClasses: 1, category: 'Computer' },
-        { id: 27, title: 'Calculus: Definite Integral', totalClasses: 7, category: 'Maths' },
-        { id: 28, title: 'Quadratic Equation', totalClasses: 7, category: 'Maths' },
-        { id: 29, title: 'Masterclass: Quadratic Equation', totalClasses: 4, category: 'Maths' },
-        { id: 30, title: 'Important Class: Normal Distribution', totalClasses: 2, category: 'Maths' },
-        // Updated exact counts from your JMA Batch 2027 PDF (May–Dec 2026)
-        { id: 31, title: 'Coordinate Geometry: Straight Line & Pair of Lines', totalClasses: 14, category: 'Maths' },
-        { id: 32, title: 'Coordinate Geometry: Circle (10), Parabola (5), Ellipse (5) & Hyperbola (2)', totalClasses: 22, category: 'Maths' },
-        { id: 33, title: 'Binomial Theorem & Finite Sums', totalClasses: 6, category: 'Maths' },
-        { id: 34, title: 'Calculus: Maxima & Minima', totalClasses: 3, category: 'Maths' },
-        { id: 35, title: 'Calculus: Area Under Curves', totalClasses: 8, category: 'Maths' },
-        { id: 36, title: 'Trigonometry: Heights, Distances & Properties of Triangle', totalClasses: 8, category: 'Maths' },
-        { id: 37, title: 'Set Theory & Logic: Truth Tables, Connectives & Tautologies', totalClasses: 0, category: 'Maths', isGap: true },
-        { id: 38, title: 'Seating Arrangements (Linear & Circular) & Scheduling', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 39, title: 'Syllogism, Statements & Conclusions / Arguments', totalClasses: 2, category: 'Reasoning' },
-        { id: 40, title: 'Input-Output & Alphanumeric Series', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 41, title: 'Data Interpretation (Tabulation, Bar, Pie Charts & Line Graphs)', totalClasses: 2, category: 'Reasoning' },
-        { id: 42, title: 'Data Sufficiency & Non-Verbal / Mirror Images', totalClasses: 0, category: 'Reasoning', isGap: true },
-        { id: 43, title: 'Arithmetic: SI, CI, Profit/Loss & Problems on Train', totalClasses: 4, category: 'Reasoning' },
-        { id: 44, title: 'Computer Hardware: CPU, Memory (RAM/ROM/Cache), I/O & Storage', totalClasses: 0, category: 'Computer', isGap: true },
-        { id: 45, title: 'Computer Software: Operating Systems & System/Application Software', totalClasses: 0, category: 'Computer', isGap: true },
-        { id: 46, title: 'Internet, Email & Online Security Basics', totalClasses: 0, category: 'Computer', isGap: true },
-        { id: 47, title: 'Reading Comprehension & Technical Writing', totalClasses: 0, category: 'English', isGap: true },
-        { id: 48, title: 'Vocabulary (Synonyms, Antonyms, Idioms & Usage)', totalClasses: 0, category: 'English', isGap: true },
-        { id: 49, title: 'Grammar, Error Spotting & Sentence Correction', totalClasses: 0, category: 'English', isGap: true },
-        { id: 50, title: "Rolle's Theorem & Lagrange's Mean Value Theorem", totalClasses: 1, category: 'Maths' },
-        // Additional classes found in your PDF
-        { id: 51, title: 'Increasing & Decreasing Functions', totalClasses: 2, category: 'Maths' },
-        { id: 52, title: 'Real Function', totalClasses: 6, category: 'Maths' },
-        { id: 53, title: 'Differential Equation', totalClasses: 5, category: 'Maths' },
-        { id: 54, title: 'Arithmetic Reasoning', totalClasses: 1, category: 'Reasoning' },
-        { id: 55, title: 'Logical Reasoning: Clocks & Calendar', totalClasses: 3, category: 'Reasoning' },
-        { id: 56, title: 'Reasoning: Analogy & Classification', totalClasses: 1, category: 'Reasoning' },
-        { id: 57, title: 'CUET PG: Data Structures & Operating Systems', totalClasses: 1, category: 'Computer' },
-        // Organized Revision Classes (#1 to #19) split by individual chapter
-        { id: 58, title: 'Revision: Set, Relation & Function (Rev #1–#2 & #11)', totalClasses: 3, category: 'Maths' },
-        { id: 59, title: 'Revision: Progression — Sequence & Series (Rev #3–#4)', totalClasses: 2, category: 'Maths' },
-        { id: 60, title: 'Revision: Quadratic Equation (Rev #5–#7)', totalClasses: 3, category: 'Maths' },
-        { id: 61, title: 'Revision: Binomial Theorem & Matrix (Rev #8)', totalClasses: 1, category: 'Maths' },
-        { id: 62, title: 'Revision: Algebra — Matrix (Rev #9–#10)', totalClasses: 2, category: 'Maths' },
-        { id: 63, title: 'Revision: Differential Calculus (Rev #12–#16)', totalClasses: 5, category: 'Maths' },
-        { id: 64, title: 'Revision: Integral Calculus (Rev #17–#19)', totalClasses: 3, category: 'Maths' }
+      const DEFAULT_BOOKS = [
+        { id: 'b1', title: 'Self Scorer Vol 1', author: 'UBD1960', category: 'Mathematics' },
+        { id: 'b2', title: 'Self Scorer Vol 2', author: 'UBD1960', category: 'Mathematics' },
+        { id: 'b3', title: 'R.D. Sharma Vol 1', author: 'Dhanpat Rai Publications', category: 'Mathematics' },
+        { id: 'b4', title: 'R.D. Sharma Vol 2', author: 'Dhanpat Rai Publications', category: 'Mathematics' },
+        { id: 'b5', title: 'M.L. Khanna Vol 1', author: 'S. Chand', category: 'Mathematics' },
+        { id: 'b6', title: 'M.L. Khanna Vol 2', author: 'S. Chand', category: 'Mathematics' },
+        { id: 'b8', title: 'TMH', author: 'Tata McGraw Hill', category: 'Mathematics' },
+        { id: 'b9', title: "Diwa's MCA Entrance Test", author: 'Dr. Mahendra Kumar', category: 'All-in-One' },
+        { id: 'b10', title: 'Quantitative Aptitude', author: 'Dr. R.S. Aggarwal', category: 'Reasoning' },
+        { id: 'b11', title: 'A Modern Approach to Verbal & Non-Verbal Reasoning', author: 'Dr. R.S. Aggarwal', category: 'Reasoning' },
+        { id: 'b12', title: 'Quantitative Aptitude (150+ Tricks)', author: 'Abhijit Guha (McGraw Hill)', category: 'Reasoning' },
+        { id: 'b13', title: 'A New Approach to Reasoning', author: 'B.S. & Indu Sijwali (Arihant)', category: 'Reasoning' },
+        { id: 'b14', title: 'Computer Fundamentals', author: 'Pradeep K. Sinha & Priti Sinha', category: 'Computer' },
+        { id: 'b15', title: 'Objective General English', author: 'R.S. Aggarwal & Vikas Aggarwal', category: 'English' }
       ];
 
-      function buildInitialState() {
+      const DEFAULT_TOPICS = [
+        { id: 't1', name: 'Set Theory & Series Completion', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't2', name: 'Relation', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't3', name: 'Function', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
+        { id: 't4', name: 'Progression (AP, GP, HP) & Problem on Age', category: 'Mathematics', totalClasses: 12, done: 0, note: '' },
+        { id: 't5', name: 'Test Paper Analysis & Problem on Number', category: 'Mixed / Test', totalClasses: 2, done: 0, note: '' },
+        { id: 't6', name: 'Logical Venn Diagram', category: 'Reasoning', totalClasses: 1, done: 0, note: '' },
+        { id: 't7', name: 'Trigonometry Ratio & Identities', category: 'Mathematics', totalClasses: 10, done: 0, note: '' },
+        { id: 't8', name: 'Inverse Trigonometry, Pipes & Cisterns, Time & Work', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
+        { id: 't9', name: 'Trigonometric Equations & Computer: Number System', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't10', name: 'Exponential Series & Computer: Boolean', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
+        { id: 't11', name: 'Logarithm Series', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
+        { id: 't12', name: 'Calculus: Limit & Computer Class Complements', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't13', name: 'Continuity & Differentiability & Signed/Unsigned Binary', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
+        { id: 't14', name: 'Probability & Statistics & Puzzle Test', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't15', name: 'Probability Distribution', category: 'Mathematics', totalClasses: 1, done: 0, note: '' },
+        { id: 't16', name: 'Poisson Distribution & Mathematical Expectation', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't17', name: 'Algebra: Matrix & Determinant', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't18', name: 'Floating Point Representation', category: 'Computer', totalClasses: 1, done: 0, note: '' },
+        { id: 't19', name: 'Logic Gates', category: 'Computer', totalClasses: 1, done: 0, note: '' },
+        { id: 't20', name: 'Differentiation, Partial Diff & Rate of Change', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
+        { id: 't21', name: 'Computer: Digital Logic (Codes)', category: 'Computer', totalClasses: 1, done: 0, note: '' },
+        { id: 't22', name: 'P&C, Coding-Decoding, Blood Relation & Ratio', category: 'Mathematics', totalClasses: 13, done: 0, note: '' },
+        { id: 't23', name: 'Direction Sense Test', category: 'Reasoning', totalClasses: 1, done: 0, note: '' },
+        { id: 't24', name: 'Tangent & Normal', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
+        { id: 't25', name: 'Calculus: Indefinite Integral', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
+        { id: 't26', name: 'Important Class: Digital Logic Flip-Flop', category: 'Computer', totalClasses: 1, done: 0, note: '' },
+        { id: 't27', name: 'Calculus: Definite Integral', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't28', name: 'Quadratic Equation', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
+        { id: 't29', name: 'Masterclass: Quadratic Equation', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
+        { id: 't30', name: 'Important Class: Normal Distribution', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't31', name: 'Binomial Theorem', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
+        { id: 't32', name: 'Coordinate Geometry: Straight Line', category: 'Mathematics', totalClasses: 14, done: 0, note: '' },
+        { id: 't33', name: 'Coordinate Geometry: Circle', category: 'Mathematics', totalClasses: 10, done: 0, note: '' },
+        { id: 't34', name: 'Coordinate Geometry: Parabola', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
+        { id: 't35', name: 'Coordinate Geometry: Ellipse', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
+        { id: 't36', name: 'Coordinate Geometry: Hyperbola', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't37', name: 'Complex Number', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
+        { id: 't38', name: 'Vectors', category: 'Mathematics', totalClasses: 8, done: 0, note: '' },
+        { id: 't39', name: '3D Geometry', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
+        { id: 't40', name: 'Differential Equations', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
+        { id: 't41', name: 'Area Under Curve', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
+        { id: 't42', name: 'Data Sufficiency & Non-Verbal / Mirror Images', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
+        { id: 't43', name: 'Seating Arrangement & Puzzles', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
+        { id: 't44', name: 'Input-Output & Alphanumeric Series', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
+        { id: 't45', name: 'Maxima & Minima', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
+        { id: 't46', name: 'Monotonicity (Increasing/Decreasing)', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't47', name: "Rolle's Theorem & LMVT", category: 'Mathematics', totalClasses: 1, done: 0, note: '' },
+        { id: 't48', name: 'Linear Inequalities & Graph', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
+        { id: 't49', name: 'Mathematical Logic / Truth Tables', category: 'Mathematics', totalClasses: 0, done: 0, note: '' },
+        { id: 't50', name: 'Syllogism & Statement-Conclusion', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
+        { id: 't51', name: 'Clock & Calendar', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
+        { id: 't52', name: 'Data Interpretation (DI)', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
+        { id: 't53', name: 'Computer Basics: Hardware, OS, Internet & Security', category: 'Computer', totalClasses: 0, done: 0, note: '' },
+        { id: 't54', name: 'CUET PG: Data Structures & Operating Systems', category: 'Computer', totalClasses: 1, done: 0, note: '' },
+        { id: 't55', name: 'General English: Reading Comprehension', category: 'English', totalClasses: 0, done: 0, note: '' },
+        { id: 't56', name: 'General English: Vocabulary & Idioms', category: 'English', totalClasses: 0, done: 0, note: '' },
+        { id: 't57', name: 'General English: Grammar & Error Spotting', category: 'English', totalClasses: 0, done: 0, note: '' },
+        { id: 't58', name: 'Revision: Set, Relation, Function & Trig', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
+        { id: 't59', name: 'Revision: Calculus (Limits to Diff)', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
+        { id: 't60', name: 'Revision: Binomial Theorem & Matrix (Rev #8)', category: 'Mixed / Test', totalClasses: 1, done: 0, note: '' },
+        { id: 't61', name: 'Revision: P&C, Probability & Statistics', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
+        { id: 't62', name: 'Revision: Coordinate Geometry', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
+        { id: 't63', name: 'Revision: Vectors & 3D Geometry', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
+        { id: 't64', name: 'Revision: Integral Calculus (Rev #17-#19)', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' }
+      ];
+
+      function createDefaultState() {
         return {
-          theme: 'dark',
-          pace: 2,
-          examLabel: 'NIMCET 2027',
-          examDateTime: '2027-06-07T09:00',
-          topics: DEFAULT_TOPICS.map(t => ({
-            id: t.id,
-            title: t.title,
-            totalClasses: t.totalClasses,
-            category: t.category,
-            isGap: !!t.isGap,
-            done: 0,
-            lectureDone: false,
-            formulaNoted: false,
-            patternDrilled: false,
-            needsRevision: false,
-            note: ''
-          }))
+          topics: JSON.parse(JSON.stringify(DEFAULT_TOPICS)),
+          books: JSON.parse(JSON.stringify(DEFAULT_BOOKS)),
+          completedBookIds: [],
+          chapterBooks: {},
+          completedChapterBooks: {},
+          dailyGoal: 3,
+          studyLog: {},
+          timerLabel: 'NIMCET 2027',
+          timerTarget: '2027-06-07T09:00'
         };
       }
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return buildInitialState();
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nimcet_2027_tracker_v4_atom');
+          if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.topics)) return buildInitialState();
+          if (!parsed.topics || !parsed.books) return createDefaultState();
+          if (!parsed.completedBookIds) parsed.completedBookIds = [];
+          if (!parsed.chapterBooks) parsed.chapterBooks = {};
+          if (!parsed.completedChapterBooks) parsed.completedChapterBooks = {};
+          if (!parsed.dailyGoal || parsed.dailyGoal < 1) parsed.dailyGoal = 3;
+          if (!parsed.studyLog) parsed.studyLog = {};
           return parsed;
-        } catch (err) {
-          return buildInitialState();
+        } catch (e) {
+          return createDefaultState();
         }
       }
 
       let state = loadState();
-      let activeCategory = 'All';
+      let selectedCategory = 'All';
+      let selectedStatus = 'All';
+      let selectedBookCategory = 'All';
+      let searchQuery = '';
+      let bookSearchQuery = '';
+      let editingBookId = null;
       let editingTopicId = null;
-      const openNotes = new Set();
-
-      // DOM refs
-      const topicListEl = document.getElementById('topicList');
-      const brandSubtitleEl = document.getElementById('brandSubtitle');
-      const heroPercentEl = document.getElementById('heroPercent');
-      const completedClassesEl = document.getElementById('completedClasses');
-      const classesLeftBadgeEl = document.getElementById('classesLeftBadge');
-      const ringProgressEl = document.getElementById('ringProgress');
-      const linearBarFillEl = document.getElementById('linearBarFill');
-      const paceInputEl = document.getElementById('paceInput');
-      const etaTextEl = document.getElementById('etaText');
-      const etaDateEl = document.getElementById('etaDate');
-      const statMasteredEl = document.getElementById('statMastered');
-      const statPatternsEl = document.getElementById('statPatterns');
-      const statLecturesEl = document.getElementById('statLectures');
-      const statRevisionEl = document.getElementById('statRevision');
-      const countdownBtn = document.getElementById('countdownBtn');
-      const countdownTextEl = document.getElementById('countdownText');
-      const timerModal = document.getElementById('timerModal');
-      const examLabelInput = document.getElementById('examLabelInput');
-      const examDateTimeInput = document.getElementById('examDateTimeInput');
-      const subjMathsPctEl = document.getElementById('subjMathsPct');
-      const subjMathsBarEl = document.getElementById('subjMathsBar');
-      const subjReasoningPctEl = document.getElementById('subjReasoningPct');
-      const subjReasoningBarEl = document.getElementById('subjReasoningBar');
-      const subjComputerPctEl = document.getElementById('subjComputerPct');
-      const subjComputerBarEl = document.getElementById('subjComputerBar');
-      const subjEnglishPctEl = document.getElementById('subjEnglishPct');
-      const subjEnglishBarEl = document.getElementById('subjEnglishBar');
-      const themeToggleBtn = document.getElementById('themeToggle');
-      const themeIconEl = document.getElementById('themeIcon');
-      const themeLabelEl = document.getElementById('themeLabel');
-      const searchInputEl = document.getElementById('searchInput');
-      const statusFilterEl = document.getElementById('statusFilter');
-      const resultsCountEl = document.getElementById('resultsCount');
-      const topicModal = document.getElementById('topicModal');
-      const topicModalTitle = document.getElementById('topicModalTitle');
-      const modalTitleInput = document.getElementById('modalTitleInput');
-      const modalCategoryInput = document.getElementById('modalCategoryInput');
-      const modalClassesInput = document.getElementById('modalClassesInput');
-      const resetModal = document.getElementById('resetModal');
-      const toastEl = document.getElementById('toast');
+      const openBooksDrawers = new Set();
+      const openNoteDrawers = new Set();
       let toastTimer = null;
 
       function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          // Ignore quota errors
-        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
       function escapeHtml(str) {
-        return String(str)
+        return String(str || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/"/g, '&quot;');
       }
 
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('show');
-        }, 2200);
+      function getTodayKey(offsetDays) {
+        const d = new Date();
+        if (offsetDays) d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
       }
 
-      function applyTheme() {
-        const theme = state.theme === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', theme);
-        themeIconEl.innerHTML = theme === 'light' ? '&#127769;' : '&#9728;&#65039;';
-        themeLabelEl.textContent = theme === 'light' ? 'Dark Mode' : 'Light Mode';
+      function calculateStreak() {
+        const log = state.studyLog || {};
+        let streak = 0;
+        let offset = (log[getTodayKey(0)] || 0) > 0 ? 0 : -1;
+        while ((log[getTodayKey(offset)] || 0) > 0) {
+          streak++;
+          offset--;
+        }
+        return streak;
       }
 
-      function getCategoryBadgeClass(cat) {
-        if (cat === 'Maths') return 'badge-maths';
-        if (cat === 'Computer') return 'badge-computer';
-        if (cat === 'Reasoning') return 'badge-reasoning';
-        if (cat === 'English') return 'badge-english';
-        return 'badge-mixed';
+      function renderDailyTracker() {
+        const goal = Math.max(1, Number(state.dailyGoal) || 3);
+        const todayCount = Math.max(0, Number((state.studyLog || {})[getTodayKey(0)]) || 0);
+        const pct = Math.min(100, Math.round((todayCount / goal) * 100));
+        const streak = calculateStreak();
+
+        const streakTextEl = document.getElementById('streakText');
+        const streakTextMobileEl = document.getElementById('streakTextMobile');
+        const dailyTextEl = document.getElementById('dailyProgressText');
+        const dailyBarEl = document.getElementById('dailyBar');
+        const goalValEl = document.getElementById('goalValueText');
+        const goalValMobileEl = document.getElementById('goalValueTextMobile');
+
+        if (streakTextEl) streakTextEl.textContent = `${streak}-day streak`;
+        if (streakTextMobileEl) streakTextMobileEl.textContent = `${streak}-day streak`;
+        if (dailyTextEl) {
+          dailyTextEl.textContent = todayCount >= goal
+            ? `${todayCount} / ${goal} classes \u2022 Goal hit!`
+            : `${todayCount} / ${goal} classes`;
+          dailyTextEl.style.color = todayCount >= goal ? 'var(--emerald)' : 'var(--sky)';
+        }
+        if (dailyBarEl) {
+          dailyBarEl.style.width = `${pct}%`;
+          dailyBarEl.style.background = todayCount >= goal
+            ? 'linear-gradient(90deg, #34d399, #10b981)'
+            : 'linear-gradient(90deg, #34d399, #38bdf8, #818cf8)';
+        }
+        if (goalValEl) goalValEl.textContent = `${goal}`;
+        if (goalValMobileEl) goalValMobileEl.textContent = `${goal}`;
       }
 
       function updateCountdown() {
-        const label = (state.examLabel && state.examLabel.trim()) ? state.examLabel.trim() : 'NIMCET 2027';
-        const targetStr = state.examDateTime || '2027-06-07T09:00';
-        const examDate = new Date(targetStr);
-        const now = Date.now();
-        if (isNaN(examDate.getTime())) {
-          countdownTextEl.textContent = `${label}: Set date`;
-          return;
+        const el = document.getElementById('countdownText');
+        const liveEl = document.getElementById('liveHoursCountdown');
+        const label = state.timerLabel || 'NIMCET 2027';
+        const target = new Date(state.timerTarget || '2027-06-07T09:00').getTime();
+        const diff = Math.max(0, target - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        if (el) el.textContent = `${label}: ${days}d ${hours}h left`;
+
+        if (liveEl) {
+          const totalHours = Math.floor(diff / (1000 * 60 * 60));
+          const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+          const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+          liveEl.textContent = `${totalHours.toLocaleString()}h ${mins}m ${secs}s left`;
         }
-        const diffMs = Math.max(0, examDate.getTime() - now);
-        if (diffMs === 0) {
-          countdownTextEl.textContent = `${label}: Today!`;
-          return;
-        }
-        const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
-        const days = Math.floor(totalHours / 24);
-        const hours = totalHours % 24;
-        countdownTextEl.textContent = `${label}: ${days}d ${hours}h left`;
       }
 
-      function updateDashboard() {
-        const totalTopics = state.topics.length;
-        const totalClasses = state.topics.reduce((sum, t) => sum + (Number(t.totalClasses) || 0), 0);
-        const doneClasses = state.topics.reduce((sum, t) => sum + Math.min(Number(t.done) || 0, Number(t.totalClasses) || 0), 0);
-        const classesLeft = Math.max(0, totalClasses - doneClasses);
-        const pct = totalClasses > 0 ? Math.round((doneClasses / totalClasses) * 100) : 0;
-
-        const mastered = state.topics.filter(t => t.lectureDone && t.formulaNoted && t.patternDrilled).length;
-        const patterns = state.topics.filter(t => t.patternDrilled).length;
-        const lectures = state.topics.filter(t => t.lectureDone).length;
-        const needsRevCount = state.topics.filter(t => t.needsRevision).length;
-
-        brandSubtitleEl.textContent = `Offline-First Class & Pattern Mastery \u2022 ${totalTopics} Topics`;
-        heroPercentEl.textContent = `${pct}%`;
-        completedClassesEl.textContent = `${doneClasses} / ${totalClasses}`;
-        classesLeftBadgeEl.textContent = `${classesLeft} ${classesLeft === 1 ? 'class' : 'classes'} left`;
-
-        const offset = RING_CIRCUMFERENCE - (pct / 100) * RING_CIRCUMFERENCE;
-        ringProgressEl.style.strokeDashoffset = String(offset);
-        linearBarFillEl.style.width = `${pct}%`;
-
+      function updateLiveClock() {
         updateCountdown();
+      }
 
-        const pace = Math.max(1, parseInt(paceInputEl.value, 10) || 1);
-        state.pace = pace;
-        if (classesLeft === 0 && totalClasses > 0) {
-          etaTextEl.textContent = 'Syllabus Classes Complete!';
-          etaDateEl.textContent = '';
-        } else {
-          const days = Math.ceil(classesLeft / pace);
-          etaTextEl.textContent = `Est. Completion: ~${days} ${days === 1 ? 'day' : 'days'}`;
-          const target = new Date();
-          target.setDate(target.getDate() + days);
-          const dateStr = target.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-          etaDateEl.textContent = `(${dateStr})`;
+      function getBooksForTopic(topic) {
+        const pinnedIds = state.chapterBooks[topic.id] || [];
+        const categoryBooks = state.books.filter(b =>
+          topic.category === 'Mixed / Test' ? true : (b.category === topic.category || b.category === 'All-in-One')
+        );
+        const map = new Map();
+        categoryBooks.forEach(b => map.set(b.id, b));
+        pinnedIds.forEach(id => {
+          const found = state.books.find(b => b.id === id);
+          if (found) map.set(found.id, found);
+        });
+        return Array.from(map.values());
+      }
+
+      function renderStats() {
+        const totalClasses = state.topics.reduce((s, t) => s + (Number(t.totalClasses) || 0), 0);
+        const doneClasses = state.topics.reduce((s, t) => s + Math.min(Number(t.done) || 0, Number(t.totalClasses) || 0), 0);
+        const pct = totalClasses > 0 ? Math.round((doneClasses / totalClasses) * 100) : 0;
+        const totalBooks = state.books.length;
+        const doneBooks = state.books.filter(b => state.completedBookIds.includes(b.id)).length;
+
+        document.getElementById('statClasses').textContent = `${doneClasses} / ${totalClasses}`;
+        document.getElementById('statPct').textContent = `${pct}%`;
+        document.getElementById('statBooks').textContent = `${doneBooks} / ${totalBooks}`;
+        document.getElementById('statRemaining').textContent = `${Math.max(0, totalClasses - doneClasses)}`;
+        document.getElementById('overallBar').style.width = `${pct}%`;
+        document.getElementById('tabBooksCount').textContent = `${doneBooks}/${totalBooks}`;
+        document.getElementById('tabChaptersBtn').innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Chapters (${state.topics.length})</span>`;
+        document.getElementById('heroSummary').textContent = `${doneClasses} / ${totalClasses} Classes \u2022 ${doneBooks} / ${totalBooks} Entire Books`;
+        renderDailyTracker();
+      }
+
+      function renderCategoryChips() {
+        const cats = ['All', 'Mathematics', 'Reasoning', 'Computer', 'English', 'Mixed / Test'];
+        document.getElementById('categoryChips').innerHTML = cats.map(c =>
+          `<button type="button" class="chip-filter ${selectedCategory === c ? 'active' : ''}" data-cat="${c}">${c}</button>`
+        ).join('');
+
+        const revCount = state.topics.filter(t => t.needsRevision).length;
+        const statuses = [
+          { key: 'All', label: 'All Status' },
+          { key: 'Needs Revision', label: revCount > 0 ? `\u26A0 Needs Revision (${revCount})` : '\u26A0 Needs Revision' },
+          { key: 'Not Started', label: 'Not Started' },
+          { key: 'In Progress', label: 'In Progress' },
+          { key: 'Completed', label: 'Completed' }
+        ];
+        const statusEl = document.getElementById('statusChips');
+        if (statusEl) {
+          statusEl.innerHTML = statuses.map(s => {
+            const isActive = selectedStatus === s.key;
+            const isRev = s.key === 'Needs Revision';
+            const styleAttr = isRev && isActive
+              ? 'background: rgba(239, 68, 68, 0.25); border-color: #f87171; color: #fecaca;'
+              : (isRev && revCount > 0 ? 'border-color: rgba(248, 113, 113, 0.45); color: #fca5a5;' : '');
+            return `<button type="button" class="chip-filter ${isActive ? 'active' : ''}" style="${styleAttr}" data-status="${s.key}">${s.label}</button>`;
+          }).join('');
         }
 
-        statMasteredEl.textContent = `${mastered} / ${totalTopics}`;
-        statPatternsEl.textContent = `${patterns} / ${totalTopics}`;
-        statLecturesEl.textContent = `${lectures} / ${totalTopics}`;
-        statRevisionEl.textContent = `${needsRevCount}`;
-
-        // Subject-Wise Progress Bars (topic-weighted completion for crisp balance view)
-        const calcSubjPct = (cat) => {
-          const list = state.topics.filter(t => t.category === cat);
-          if (!list.length) return 0;
-          const sum = list.reduce((acc, t) => {
-            const total = Number(t.totalClasses) || 0;
-            if (total > 0) return acc + Math.min(Number(t.done) || 0, total) / total;
-            return acc + (t.lectureDone ? 1 : 0);
-          }, 0);
-          return Math.round((sum / list.length) * 100);
-        };
-
-        const mPct = calcSubjPct('Maths');
-        const rPct = calcSubjPct('Reasoning');
-        const cPct = calcSubjPct('Computer');
-        const ePct = calcSubjPct('English');
-
-        subjMathsPctEl.textContent = `${mPct}%`;
-        subjMathsBarEl.style.width = `${mPct}%`;
-        subjReasoningPctEl.textContent = `${rPct}%`;
-        subjReasoningBarEl.style.width = `${rPct}%`;
-        subjComputerPctEl.textContent = `${cPct}%`;
-        subjComputerBarEl.style.width = `${cPct}%`;
-        subjEnglishPctEl.textContent = `${ePct}%`;
-        subjEnglishBarEl.style.width = `${ePct}%`;
+        const bCats = ['All', 'Mathematics', 'Reasoning', 'Computer', 'English', 'All-in-One'];
+        document.getElementById('bookCategoryChips').innerHTML = bCats.map(c =>
+          `<button type="button" class="chip-filter ${selectedBookCategory === c ? 'active' : ''}" data-bcat="${c}">${c}</button>`
+        ).join('');
       }
-
-      function getFilteredTopics() {
-        const query = searchInputEl.value.trim().toLowerCase();
-        const status = statusFilterEl.value;
-
-        return state.topics.filter(t => {
-          if (activeCategory !== 'All' && t.category !== activeCategory) return false;
-          if (query && !t.title.toLowerCase().includes(query) && !t.category.toLowerCase().includes(query)) return false;
-
-          const isMastered = t.lectureDone && t.formulaNoted && t.patternDrilled;
-          const isInProgress = !t.lectureDone && ((t.done || 0) > 0 || t.formulaNoted || t.patternDrilled);
-
-          if (status === 'pending' && (t.lectureDone || isInProgress)) return false;
-          if (status === 'in-progress' && !isInProgress) return false;
-          if (status === 'completed' && !t.lectureDone) return false;
-          if (status === 'mastered' && !isMastered) return false;
-          if (status === 'revision' && !t.needsRevision) return false;
-          if (status === 'tbd' && Number(t.totalClasses) > 0) return false;
-
-          return true;
-        });
-      }
-
-      const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-      const revSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
-      const editSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
-      const deleteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-      const noteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
 
       function renderTopics() {
-        const filtered = getFilteredTopics();
-        resultsCountEl.textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = state.topics.filter(t => {
+          const catOk = selectedCategory === 'All' || t.category === selectedCategory;
+          const qOk = !q || t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+          const total = Number(t.totalClasses) || 0;
+          const done = Math.min(Number(t.done) || 0, total);
+          let statusOk = true;
+          if (selectedStatus === 'Needs Revision') statusOk = !!t.needsRevision;
+          else if (selectedStatus === 'Not Started') statusOk = done === 0 && !t.lectureDone;
+          else if (selectedStatus === 'In Progress') statusOk = done > 0 && (total === 0 || done < total);
+          else if (selectedStatus === 'Completed') statusOk = (total > 0 && done >= total);
+          return catOk && qOk && statusOk;
+        });
 
+        document.getElementById('resultsCount').textContent = `Showing ${filtered.length} of ${state.topics.length} topics`;
+
+        const listEl = document.getElementById('topicList');
         if (filtered.length === 0) {
-          topicListEl.innerHTML = '<div class="empty-state">No topics match your current search or filters.</div>';
+          listEl.innerHTML = `<div class="glass-card p-8 text-center text-sm" style="color: var(--text-muted);">No chapters match your search.</div>`;
           return;
         }
 
-        topicListEl.innerHTML = filtered.map((t, idx) => {
+        listEl.innerHTML = filtered.map((t, i) => {
           const total = Number(t.totalClasses) || 0;
           const done = Math.min(Number(t.done) || 0, total);
-          const pct = total > 0 ? Math.round((done / total) * 100) : (t.lectureDone ? 100 : 0);
-          const isNoteOpen = openNotes.has(t.id);
-          const hasNote = Boolean(t.note && t.note.trim());
-
-          const counterHtml = total > 0
-            ? `<div class="cnt-group">
-                 <button class="cnt-btn" type="button" data-action="dec" data-id="${t.id}" ${done <= 0 ? 'disabled' : ''} aria-label="Decrease classes">&minus;</button>
-                 <span class="cnt-display">${done} / ${total}</span>
-                 <button class="cnt-btn" type="button" data-action="inc" data-id="${t.id}" ${done >= total ? 'disabled' : ''} aria-label="Increase classes">+</button>
-               </div>`
-            : `<button class="tbd-btn" type="button" data-action="edit" data-id="${t.id}">Classes: TBD &bull; + Set</button>`;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          const topicBooks = getBooksForTopic(t);
+          const chapterDoneSet = new Set(state.completedChapterBooks[t.id] || []);
+          const completedInTopic = topicBooks.filter(b => chapterDoneSet.has(b.id)).length;
+          const isBooksOpen = openBooksDrawers.has(t.id);
+          const isNoteOpen = openNoteDrawers.has(t.id);
 
           return `
-            <article class="topic-card ${t.lectureDone ? 'is-complete' : ''} ${t.needsRevision ? 'needs-rev' : ''}" data-id="${t.id}">
-              <div class="topic-head">
-                <div class="topic-info">
-                  <span class="topic-num">${t.id}</span>
-                  <div class="topic-title-wrap">
-                    <h3 class="topic-title">${escapeHtml(t.title)}</h3>
-                    <div class="badge-row">
-                      <span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category)}</span>
-                      ${t.isGap ? '<span class="badge badge-gap">Gap / Revised</span>' : ''}
-                      ${t.needsRevision ? '<span class="badge badge-rev">Needs Revision</span>' : ''}
+            <div class="glass-card p-3.5 sm:p-5 space-y-3 ${t.needsRevision ? 'revision-alert' : ''}">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-xs sm:text-sm font-extrabold shrink-0" style="background: rgba(8,12,20,0.85); color: ${t.needsRevision ? '#fca5a5' : 'var(--sky)'}; border: 1px solid ${t.needsRevision ? 'rgba(248,113,113,0.45)' : 'var(--border)'};">${i + 1}</div>
+                  <div class="min-w-0 flex-1">
+                    <h3 class="text-base sm:text-lg font-extrabold leading-snug" style="color: ${t.needsRevision ? '#fff1f2' : 'var(--text-soft)'};">${escapeHtml(t.name)}</h3>
+                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background: rgba(56,189,248,0.14); color: var(--sky); border: 1px solid rgba(56,189,248,0.28);">${escapeHtml(t.category)}</span>
+                      ${t.needsRevision ? `<span class="revision-badge text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">&#9888; Needs Revision</span>` : ''}
+                      ${total > 0 && done >= total ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: rgba(52,211,153,0.14); color: var(--emerald);">&#10003; Done</span>` : ''}
+                      ${completedInTopic > 0 ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: rgba(52,211,153,0.14); color: var(--emerald);">&#128214; ${completedInTopic}/${topicBooks.length} chapter books</span>` : ''}
                     </div>
                   </div>
                 </div>
-                <div class="topic-actions">
-                  ${counterHtml}
-                  <button class="icon-btn" type="button" data-action="edit" data-id="${t.id}" title="Edit topic & classes" aria-label="Edit topic">${editSvg}</button>
-                  <button class="icon-btn delete-btn" type="button" data-action="delete" data-id="${t.id}" title="Delete topic" aria-label="Delete topic">${deleteSvg}</button>
+
+                <div class="flex items-center justify-between gap-1.5 sm:gap-2 flex-nowrap">
+                  <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    ${total > 0 ? `
+                      <div class="inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-xl shrink-0" style="background: rgba(8,12,20,0.85); border: 1px solid var(--border);">
+                        <button type="button" class="btn-ghost !px-2 sm:!px-2.5 !py-1 !border-0" data-action="dec" data-id="${t.id}">&minus;</button>
+                        <span class="px-1.5 sm:px-2.5 text-[11px] sm:text-xs font-extrabold tabular-nums whitespace-nowrap" style="color: var(--text-soft); min-width: 44px; text-align: center;">${done} / ${total}</span>
+                        <button type="button" class="btn-ghost !px-2 sm:!px-2.5 !py-1 !border-0" data-action="inc" data-id="${t.id}">+</button>
+                      </div>
+                    ` : `
+                      <button type="button" class="btn-ghost !px-2.5 !py-1.5 text-[11px] sm:text-xs whitespace-nowrap shrink-0" data-action="edit-topic" data-id="${t.id}">TBD &bull; Set</button>
+                    `}
+                    <button type="button" class="btn-ghost !px-2 sm:!px-3 !py-1.5 shrink-0" data-action="edit-topic" data-id="${t.id}" title="Edit topic">&#9998;</button>
+                    <button type="button" class="btn-ghost !px-2 sm:!px-3 !py-1.5 shrink-0" style="border-color: rgba(251,146,60,0.4); color: var(--orange);" data-action="delete-topic" data-id="${t.id}" title="Delete topic">&#128465;</button>
+                  </div>
+                  <button type="button" class="btn-ghost !px-2.5 sm:!px-3 !py-1.5 text-[11px] sm:text-xs whitespace-nowrap shrink-0" data-action="toggle-books" data-id="${t.id}" style="${isBooksOpen ? 'border-color: var(--sky); color: var(--sky);' : ''}">
+                    &#128214; Books (${completedInTopic}/${topicBooks.length})
+                  </button>
                 </div>
               </div>
 
-              <div class="card-progress">
-                <div class="card-progress-fill" style="width:${pct}%"></div>
+              ${total > 0 ? `
+                <div class="progress-track !h-2">
+                  <div class="progress-fill" style="width: ${pct}%;"></div>
+                </div>
+              ` : ''}
+
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-0.5">
+                <button type="button" class="status-pill ${t.lectureDone ? 'active-lecture' : ''}" data-action="toggle-flag" data-flag="lectureDone" data-id="${t.id}">&#10003; Lecture Done</button>
+                <button type="button" class="status-pill ${t.formulaNoted ? 'active-formula' : ''}" data-action="toggle-flag" data-flag="formulaNoted" data-id="${t.id}">&#10003; Formula Noted</button>
+                <button type="button" class="status-pill ${t.patternDrilled ? 'active-pattern' : ''}" data-action="toggle-flag" data-flag="patternDrilled" data-id="${t.id}">&#10003; Pattern Drilled</button>
+                <button type="button" class="status-pill ${t.needsRevision ? 'active-revision' : ''}" data-action="toggle-flag" data-flag="needsRevision" data-id="${t.id}">&#8635; Needs Revision</button>
+                <button type="button" class="status-pill col-span-2 sm:col-span-1 ${isNoteOpen ? 'active-peek' : ''}" data-action="toggle-note" data-id="${t.id}">&#128196; Formula Peek</button>
               </div>
 
-              <div class="stages-row">
-                <div class="stages">
-                  <button class="stage-pill ${t.lectureDone ? 'active-lecture' : ''}" type="button" data-action="toggle-lecture" data-id="${t.id}">
-                    ${checkSvg} Lecture Done
-                  </button>
-                  <button class="stage-pill ${t.formulaNoted ? 'active-formula' : ''}" type="button" data-action="toggle-formula" data-id="${t.id}">
-                    ${checkSvg} Formula Noted
-                  </button>
-                  <button class="stage-pill ${t.patternDrilled ? 'active-pattern' : ''}" type="button" data-action="toggle-pattern" data-id="${t.id}">
-                    ${checkSvg} Pattern Drilled
-                  </button>
-                  <button class="stage-pill ${t.needsRevision ? 'active-rev' : ''}" type="button" data-action="toggle-revision" data-id="${t.id}">
-                    ${revSvg} Needs Revision
-                  </button>
+              <div class="${isNoteOpen ? 'flex' : 'hidden'} flex-col gap-2 pt-3" style="border-top: 1px dashed var(--border-strong);">
+                <label class="text-xs font-semibold" style="color: var(--text-muted);">Quick Formula Notes / Key Patterns for ${escapeHtml(t.name)}:</label>
+                <textarea class="app-input text-xs min-h-[76px]" id="note-input-${t.id}" placeholder="Jot down key formulas, shortcuts, or tricky question patterns here...">${escapeHtml(t.note || '')}</textarea>
+                <div class="flex justify-end">
+                  <button type="button" class="btn-primary !py-1.5 text-xs" data-action="save-note" data-id="${t.id}">Save Notes</button>
                 </div>
+              </div>
 
-                <button class="note-toggle-btn ${hasNote ? 'has-note' : ''}" type="button" data-action="toggle-note" data-id="${t.id}">
-                  ${noteSvg} ${hasNote ? 'Formula Peek (Saved)' : 'Formula Peek'}
+              <div class="${isBooksOpen ? 'flex' : 'hidden'} flex-col gap-3 pt-3" style="border-top: 1px dashed var(--border-strong);">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--sky);">&#128214; Books for ${escapeHtml(t.name)} (chapter-only)</span>
+                  <div class="flex items-center gap-2">
+                    <input type="text" id="inline-book-input-${t.id}" class="app-input !py-1.5 !text-xs flex-1 sm:w-56" placeholder="Add book name for this chapter..." />
+                    <button type="button" class="btn-primary !py-1.5 !px-3 text-xs shrink-0" data-action="add-inline-book" data-id="${t.id}">+ Add</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${topicBooks.length === 0 ? `<span class="text-xs" style="color: var(--text-muted);">No books linked yet. Add one above!</span>` : topicBooks.map(b => {
+                    const isDone = chapterDoneSet.has(b.id);
+                    return `
+                      <div class="book-pill ${isDone ? 'done' : ''} !pr-1.5">
+                        <button type="button" class="inline-flex items-center gap-1.5 bg-transparent border-0 text-inherit font-inherit cursor-pointer p-0" data-action="toggle-chapter-book-done" data-id="${t.id}" data-book-id="${b.id}" title="Marks done for this chapter only">
+                          <span>${isDone ? '&#10003;' : '&#9675;'}</span>
+                          <span>${escapeHtml(b.title)}</span>
+                        </button>
+                        <button type="button" class="ml-1 px-1.5 py-0.5 rounded-md text-[11px] opacity-75 hover:opacity-100 hover:bg-white/10 transition" data-action="edit-book" data-book-id="${b.id}" title="Edit book name">&#9998;</button>
+                        <button type="button" class="px-1.5 py-0.5 rounded-md text-[11px] opacity-75 hover:opacity-100 hover:bg-red-500/20 hover:text-red-300 transition" data-action="delete-book" data-book-id="${b.id}" title="Delete book">&times;</button>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderBooks() {
+        const q = bookSearchQuery.trim().toLowerCase();
+        const filtered = state.books.filter(b => {
+          const catOk = selectedBookCategory === 'All' || b.category === selectedBookCategory;
+          const qOk = !q || (b.title || '').toLowerCase().includes(q) || (b.author || '').toLowerCase().includes(q) || (b.category || '').toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+        const listEl = document.getElementById('booksList');
+        const doneSet = new Set(state.completedBookIds);
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="glass-card p-8 text-center text-sm md:col-span-2" style="color: var(--text-muted);">No books match your filter or search. Click <strong>+ Add Book</strong> above to add one.</div>`;
+          return;
+        }
+
+        const chapterCounts = {};
+        Object.values(state.completedChapterBooks || {}).forEach(arr => {
+          (arr || []).forEach(bid => { chapterCounts[bid] = (chapterCounts[bid] || 0) + 1; });
+        });
+
+        listEl.innerHTML = filtered.map(b => {
+          const isDone = doneSet.has(b.id);
+          const chCount = chapterCounts[b.id] || 0;
+          return `
+            <div class="glass-card p-4 flex flex-col justify-between gap-3" style="${isDone ? 'border-color: var(--emerald);' : ''}">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background: rgba(56,189,248,0.14); color: var(--sky);">${escapeHtml(b.category)}</span>
+                  <div class="flex items-center gap-1.5">
+                    ${chCount > 0 ? `<button type="button" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full cursor-pointer transition hover:brightness-125" style="background: rgba(129,140,248,0.22); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.4);" data-action="view-book-chapters" data-book-id="${b.id}" title="Click to see which chapters are done">Done in ${chCount} ${chCount === 1 ? 'chapter' : 'chapters'} &rsaquo;</button>` : ''}
+                    ${isDone ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full" style="background: rgba(52,211,153,0.16); color: var(--emerald);">&#10003; Entire Book Done</span>` : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full" style="background: rgba(8,12,20,0.7); color: var(--text-muted);">In Progress</span>`}
+                  </div>
+                </div>
+                <h3 class="text-base font-bold" style="color: var(--text-soft);">${escapeHtml(b.title)}</h3>
+                <p class="text-xs" style="color: var(--text-muted);">${escapeHtml(b.author || 'Custom Book')}</p>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="button" class="${isDone ? 'btn-ghost' : 'btn-primary'} flex-1" style="${isDone ? 'border-color: var(--emerald); color: var(--emerald);' : ''}" data-action="toggle-book-done" data-book-id="${b.id}">
+                  ${isDone ? '&#10003; Completed (Undo)' : 'Mark Entire Book Done'}
                 </button>
+                <button type="button" class="btn-ghost" data-action="edit-book" data-book-id="${b.id}">Edit</button>
+                <button type="button" class="btn-ghost" style="border-color: rgba(251,146,60,0.4); color: var(--orange);" data-action="delete-book" data-book-id="${b.id}">Del</button>
               </div>
-
-              <div class="note-drawer ${isNoteOpen ? 'open' : ''}" id="note-drawer-${t.id}">
-                <label for="note-${t.id}">Key Formulas, Shortcuts &amp; Instructor Patterns (auto-saves)</label>
-                <textarea id="note-${t.id}" class="note-textarea" data-action="note-input" data-id="${t.id}" placeholder="Jot down 2-3 core formulas or tricks for quick peeking during practice...">${escapeHtml(t.note || '')}</textarea>
-              </div>
-            </article>
+            </div>
           `;
         }).join('');
       }
 
       function renderAll() {
-        updateDashboard();
+        updateCountdown();
+        renderStats();
+        renderCategoryChips();
         renderTopics();
+        renderBooks();
       }
 
-      function openEditModal(topicId) {
-        const topic = state.topics.find(t => t.id === topicId);
-        if (!topic) return;
-        editingTopicId = topicId;
-        topicModalTitle.textContent = 'Edit Topic';
-        modalTitleInput.value = topic.title;
-        modalCategoryInput.value = topic.category;
-        modalClassesInput.value = Number(topic.totalClasses) || 0;
-        topicModal.classList.add('open');
-        modalTitleInput.focus();
+      function switchTab(tab) {
+        const chView = document.getElementById('chaptersView');
+        const bkView = document.getElementById('booksView');
+        const chBtn = document.getElementById('tabChaptersBtn');
+        const bkBtn = document.getElementById('tabBooksBtn');
+        if (tab === 'chapters') {
+          chView.classList.remove('hidden');
+          bkView.classList.add('hidden');
+          chBtn.classList.add('active');
+          bkBtn.classList.remove('active');
+        } else {
+          chView.classList.add('hidden');
+          bkView.classList.remove('hidden');
+          chBtn.classList.remove('active');
+          bkBtn.classList.add('active');
+        }
       }
 
-      function openAddModal() {
-        editingTopicId = null;
-        topicModalTitle.textContent = 'Add New Topic';
-        modalTitleInput.value = '';
-        modalCategoryInput.value = 'Maths';
-        modalClassesInput.value = 0;
-        topicModal.classList.add('open');
-        modalTitleInput.focus();
+      function openBookModal(bookId) {
+        editingBookId = bookId || null;
+        const modal = document.getElementById('bookModal');
+        const titleEl = document.getElementById('bookModalTitle');
+        const tIn = document.getElementById('bookTitleInput');
+        const aIn = document.getElementById('bookAuthorInput');
+        const cIn = document.getElementById('bookCatInput');
+        if (editingBookId) {
+          const b = state.books.find(x => x.id === editingBookId);
+          titleEl.textContent = 'Edit Book';
+          tIn.value = b ? b.title : '';
+          aIn.value = b ? (b.author || '') : '';
+          cIn.value = b ? b.category : 'Mathematics';
+        } else {
+          titleEl.textContent = 'Add New Book';
+          tIn.value = '';
+          aIn.value = '';
+          cIn.value = 'Mathematics';
+        }
+        modal.classList.add('open');
       }
 
-      function closeTopicModal() {
-        topicModal.classList.remove('open');
+      function openTopicModal(topicId) {
+        editingTopicId = topicId || null;
+        const modal = document.getElementById('topicModal');
+        const titleEl = document.getElementById('topicModalTitle');
+        const nameIn = document.getElementById('topicNameInput');
+        const catIn = document.getElementById('topicCatInput');
+        const totalIn = document.getElementById('topicTotalInput');
+        if (editingTopicId) {
+          const t = state.topics.find(x => x.id === editingTopicId);
+          titleEl.textContent = 'Edit Topic';
+          nameIn.value = t ? t.name : '';
+          catIn.value = t ? t.category : 'Mathematics';
+          totalIn.value = t ? (Number(t.totalClasses) || 0) : 0;
+        } else {
+          titleEl.textContent = 'Add Topic';
+          nameIn.value = '';
+          catIn.value = 'Mathematics';
+          totalIn.value = 0;
+        }
+        modal.classList.add('open');
       }
 
-      // Event Delegation for topic list
-      topicListEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action]');
+      function openBookChaptersModal(bookId) {
+        const b = state.books.find(x => x.id === bookId);
+        if (!b) return;
+        document.getElementById('bookChaptersModalTitle').textContent = b.title;
+        const listEl = document.getElementById('bookChaptersList');
+        const matched = state.topics.filter(t => (state.completedChapterBooks[t.id] || []).includes(bookId));
+        if (matched.length === 0) {
+          listEl.innerHTML = `<div class="text-xs p-3 rounded-xl text-center" style="background: rgba(8,12,20,0.6); color: var(--text-muted);">No chapters marked done for this book yet.</div>`;
+        } else {
+          listEl.innerHTML = matched.map(t => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl" style="background: rgba(8,12,20,0.7); border: 1px solid var(--border);">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate" style="color: var(--text-soft);">&#10003; ${escapeHtml(t.name)}</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(t.category)}</div>
+              </div>
+              <button type="button" class="btn-ghost !py-1 !px-2 text-[11px] shrink-0" style="color: var(--orange); border-color: rgba(251,146,60,0.35);" data-action="remove-book-chapter" data-id="${t.id}" data-book-id="${bookId}">Undo</button>
+            </div>
+          `).join('');
+        }
+        document.getElementById('bookChaptersModal').classList.add('open');
+      }
+
+      document.getElementById('tabChaptersBtn').addEventListener('click', () => switchTab('chapters'));
+      document.getElementById('tabBooksBtn').addEventListener('click', () => switchTab('books'));
+      document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderTopics(); });
+      document.getElementById('bookSearchInput').addEventListener('input', e => { bookSearchQuery = e.target.value; renderBooks(); });
+
+      document.getElementById('categoryChips').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        selectedCategory = btn.dataset.cat;
+        renderCategoryChips();
+        renderTopics();
+      });
+
+      document.getElementById('bookCategoryChips').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-bcat]');
+        if (!btn) return;
+        selectedBookCategory = btn.dataset.bcat;
+        renderCategoryChips();
+        renderBooks();
+      });
+
+      document.getElementById('statusChips').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-status]');
+        if (!btn) return;
+        selectedStatus = btn.dataset.status;
+        renderCategoryChips();
+        renderTopics();
+      });
+
+      document.getElementById('goalIncBtn').addEventListener('click', () => {
+        state.dailyGoal = Math.min(20, (Number(state.dailyGoal) || 3) + 1);
+        saveState();
+        renderDailyTracker();
+      });
+
+      document.getElementById('goalDecBtn').addEventListener('click', () => {
+        state.dailyGoal = Math.max(1, (Number(state.dailyGoal) || 3) - 1);
+        saveState();
+        renderDailyTracker();
+      });
+
+      document.getElementById('goalIncBtnMobile').addEventListener('click', () => {
+        state.dailyGoal = Math.min(20, (Number(state.dailyGoal) || 3) + 1);
+        saveState();
+        renderDailyTracker();
+      });
+
+      document.getElementById('goalDecBtnMobile').addEventListener('click', () => {
+        state.dailyGoal = Math.max(1, (Number(state.dailyGoal) || 3) - 1);
+        saveState();
+        renderDailyTracker();
+      });
+
+      document.body.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
         if (!btn) return;
         const action = btn.dataset.action;
-        const id = Number(btn.dataset.id);
-        const topic = state.topics.find(t => t.id === id);
-        if (!topic) return;
+        const id = btn.dataset.id;
+        const bookId = btn.dataset.bookId;
 
-        if (action === 'inc') {
-          const total = Number(topic.totalClasses) || 0;
-          if (topic.done < total) {
-            topic.done += 1;
-            if (topic.done >= total && total > 0) topic.lectureDone = true;
-            saveState();
-            renderAll();
-          }
-        } else if (action === 'dec') {
-          if (topic.done > 0) {
-            topic.done -= 1;
-            if (topic.done < Number(topic.totalClasses)) topic.lectureDone = false;
-            saveState();
-            renderAll();
-          }
-        } else if (action === 'toggle-lecture') {
-          const next = !topic.lectureDone;
-          topic.lectureDone = next;
-          if (next) {
-            topic.done = Number(topic.totalClasses) || 0;
-          } else {
-            topic.done = 0;
+        if (action === 'inc' || action === 'dec') {
+          const t = state.topics.find(x => x.id === id);
+          if (!t) return;
+          const total = Number(t.totalClasses) || 0;
+          const prevDone = Number(t.done) || 0;
+          t.done = action === 'inc' ? Math.min(total, prevDone + 1) : Math.max(0, prevDone - 1);
+          if (t.done !== prevDone) {
+            const todayKey = getTodayKey(0);
+            if (!state.studyLog) state.studyLog = {};
+            const delta = t.done - prevDone;
+            state.studyLog[todayKey] = Math.max(0, (Number(state.studyLog[todayKey]) || 0) + delta);
           }
           saveState();
           renderAll();
-        } else if (action === 'toggle-formula') {
-          topic.formulaNoted = !topic.formulaNoted;
+        } else if (action === 'toggle-books') {
+          if (openBooksDrawers.has(id)) openBooksDrawers.delete(id);
+          else openBooksDrawers.add(id);
+          renderTopics();
+        } else if (action === 'toggle-flag') {
+          const flag = btn.dataset.flag;
+          const t = state.topics.find(x => x.id === id);
+          if (!t || !flag) return;
+          t[flag] = !t[flag];
           saveState();
-          renderAll();
-        } else if (action === 'toggle-pattern') {
-          topic.patternDrilled = !topic.patternDrilled;
-          saveState();
-          renderAll();
-        } else if (action === 'toggle-revision') {
-          topic.needsRevision = !topic.needsRevision;
-          saveState();
-          renderAll();
-          showToast(topic.needsRevision ? 'Marked for revision' : 'Removed from revision list');
+          renderCategoryChips();
+          renderTopics();
         } else if (action === 'toggle-note') {
-          if (openNotes.has(id)) openNotes.delete(id);
-          else openNotes.add(id);
-          const drawer = document.getElementById(`note-drawer-${id}`);
-          if (drawer) drawer.classList.toggle('open');
-        } else if (action === 'edit') {
-          openEditModal(id);
-        } else if (action === 'delete') {
+          if (openNoteDrawers.has(id)) openNoteDrawers.delete(id);
+          else openNoteDrawers.add(id);
+          renderTopics();
+        } else if (action === 'save-note') {
+          const t = state.topics.find(x => x.id === id);
+          const input = document.getElementById(`note-input-${id}`);
+          if (t && input) {
+            t.note = input.value;
+            saveState();
+            showToast('Formula notes saved!');
+          }
+        } else if (action === 'toggle-chapter-book-done') {
+          if (!state.completedChapterBooks) state.completedChapterBooks = {};
+          const set = new Set(state.completedChapterBooks[id] || []);
+          if (set.has(bookId)) { set.delete(bookId); showToast('Unmarked for this chapter'); }
+          else { set.add(bookId); showToast('Marked done for this chapter only!'); }
+          state.completedChapterBooks[id] = Array.from(set);
+          saveState();
+          renderAll();
+        } else if (action === 'toggle-book-done') {
+          const set = new Set(state.completedBookIds);
+          if (set.has(bookId)) { set.delete(bookId); showToast('Entire book marked In Progress'); }
+          else { set.add(bookId); showToast('Entire book marked Completed!'); }
+          state.completedBookIds = Array.from(set);
+          saveState();
+          renderAll();
+        } else if (action === 'add-inline-book') {
+          const input = document.getElementById(`inline-book-input-${id}`);
+          const title = input ? input.value.trim() : '';
+          if (!title) { showToast('Please enter a book name'); return; }
+          const t = state.topics.find(x => x.id === id);
+          const newId = 'b_' + Date.now();
+          state.books.push({ id: newId, title, author: 'Custom Book', category: t && t.category !== 'Mixed / Test' ? t.category : 'All-in-One' });
+          if (!state.chapterBooks[id]) state.chapterBooks[id] = [];
+          state.chapterBooks[id].push(newId);
+          input.value = '';
+          saveState();
+          renderAll();
+          showToast('Book added to chapter!');
+        } else if (action === 'edit-book') {
+          openBookModal(bookId);
+        } else if (action === 'delete-book') {
+          state.books = state.books.filter(b => b.id !== bookId);
+          state.completedBookIds = state.completedBookIds.filter(x => x !== bookId);
+          Object.keys(state.completedChapterBooks || {}).forEach(tid => {
+            state.completedChapterBooks[tid] = (state.completedChapterBooks[tid] || []).filter(x => x !== bookId);
+          });
+          saveState();
+          renderAll();
+          showToast('Book deleted');
+        } else if (action === 'view-book-chapters') {
+          openBookChaptersModal(bookId);
+        } else if (action === 'remove-book-chapter') {
+          const set = new Set(state.completedChapterBooks[id] || []);
+          set.delete(bookId);
+          state.completedChapterBooks[id] = Array.from(set);
+          saveState();
+          renderAll();
+          openBookChaptersModal(bookId);
+          showToast('Unmarked for that chapter');
+        } else if (action === 'edit-topic') {
+          openTopicModal(id);
+        } else if (action === 'delete-topic') {
           state.topics = state.topics.filter(t => t.id !== id);
-          openNotes.delete(id);
           saveState();
           renderAll();
           showToast('Topic deleted');
         }
       });
 
-      topicListEl.addEventListener('input', (e) => {
-        if (e.target.dataset.action === 'note-input') {
-          const id = Number(e.target.dataset.id);
-          const topic = state.topics.find(t => t.id === id);
-          if (!topic) return;
-          topic.note = e.target.value;
-          saveState();
-        }
-      });
-
-      // Header & Filters
-      themeToggleBtn.addEventListener('click', () => {
-        state.theme = state.theme === 'light' ? 'dark' : 'light';
-        applyTheme();
-        saveState();
-      });
-
-      paceInputEl.addEventListener('input', () => {
-        updateDashboard();
-        saveState();
-      });
-
-      searchInputEl.addEventListener('input', renderTopics);
-      statusFilterEl.addEventListener('change', renderTopics);
-
-      document.getElementById('categoryChips').addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        activeCategory = chip.dataset.cat;
-        renderTopics();
-      });
-
-      // Add / Edit Modal handlers
-      document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
-      document.getElementById('cancelTopicModal').addEventListener('click', closeTopicModal);
-      topicModal.addEventListener('click', (e) => {
-        if (e.target === topicModal) closeTopicModal();
-      });
-
-      document.getElementById('saveTopicModal').addEventListener('click', () => {
-        const title = modalTitleInput.value.trim();
-        if (!title) {
-          showToast('Please enter a topic title');
-          return;
-        }
-        const category = modalCategoryInput.value;
-        const totalClasses = Math.max(0, parseInt(modalClassesInput.value, 10) || 0);
-
-        if (editingTopicId !== null) {
-          const topic = state.topics.find(t => t.id === editingTopicId);
-          if (topic) {
-            topic.title = title;
-            topic.category = category;
-            topic.totalClasses = totalClasses;
-            if (topic.done > totalClasses) topic.done = totalClasses;
-            if (totalClasses > 0 && topic.done === totalClasses) topic.lectureDone = true;
-            if (totalClasses > 0 && topic.done < totalClasses) topic.lectureDone = false;
-            showToast('Topic updated');
-          }
+      document.getElementById('addBookBtn').addEventListener('click', () => openBookModal(null));
+      document.getElementById('cancelBookBtn').addEventListener('click', () => document.getElementById('bookModal').classList.remove('open'));
+      document.getElementById('saveBookBtn').addEventListener('click', () => {
+        const title = document.getElementById('bookTitleInput').value.trim();
+        const author = document.getElementById('bookAuthorInput').value.trim();
+        const category = document.getElementById('bookCatInput').value;
+        if (!title) { showToast('Enter a book name'); return; }
+        if (editingBookId) {
+          const b = state.books.find(x => x.id === editingBookId);
+          if (b) { b.title = title; b.author = author; b.category = category; }
+          showToast('Book updated!');
         } else {
-          const nextId = state.topics.reduce((max, t) => Math.max(max, Number(t.id) || 0), 0) + 1;
-          state.topics.push({
-            id: nextId,
-            title,
-            category,
-            totalClasses,
-            isGap: false,
-            done: 0,
-            lectureDone: false,
-            formulaNoted: false,
-            patternDrilled: false,
-            needsRevision: false,
-            note: ''
-          });
-          showToast('Topic added');
+          state.books.push({ id: 'b_' + Date.now(), title, author, category });
+          showToast('Book added!');
         }
-
+        document.getElementById('bookModal').classList.remove('open');
         saveState();
-        closeTopicModal();
         renderAll();
       });
 
-      // Reset Modal handlers
-      document.getElementById('openResetBtn').addEventListener('click', () => resetModal.classList.add('open'));
-      document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
-      resetModal.addEventListener('click', (e) => {
-        if (e.target === resetModal) resetModal.classList.remove('open');
-      });
-      document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        state = buildInitialState();
+      document.getElementById('addTopicBtn').addEventListener('click', () => openTopicModal(null));
+      document.getElementById('cancelTopicBtn').addEventListener('click', () => document.getElementById('topicModal').classList.remove('open'));
+      document.getElementById('saveTopicBtn').addEventListener('click', () => {
+        const name = document.getElementById('topicNameInput').value.trim();
+        const category = document.getElementById('topicCatInput').value;
+        const totalClasses = Math.max(0, parseInt(document.getElementById('topicTotalInput').value, 10) || 0);
+        if (!name) { showToast('Enter a topic name'); return; }
+        if (editingTopicId) {
+          const t = state.topics.find(x => x.id === editingTopicId);
+          if (t) { t.name = name; t.category = category; t.totalClasses = totalClasses; if (t.done > totalClasses) t.done = totalClasses; }
+          showToast('Topic updated!');
+        } else {
+          state.topics.push({ id: 't_' + Date.now(), name, category, totalClasses, done: 0, note: '' });
+          showToast('Topic added!');
+        }
+        document.getElementById('topicModal').classList.remove('open');
         saveState();
-        paceInputEl.value = state.pace;
-        applyTheme();
         renderAll();
-        resetModal.classList.remove('open');
-        showToast('All progress reset to updated defaults');
       });
 
-      // Customize Exam Timer Modal handlers
-      countdownBtn.addEventListener('click', () => {
-        examLabelInput.value = state.examLabel || 'NIMCET 2027';
-        examDateTimeInput.value = state.examDateTime || '2027-06-07T09:00';
-        timerModal.classList.add('open');
-        examLabelInput.focus();
+      document.getElementById('countdownBtn').addEventListener('click', () => {
+        document.getElementById('timerLabelInput').value = state.timerLabel || 'NIMCET 2027';
+        document.getElementById('timerDateInput').value = state.timerTarget || '2027-06-07T09:00';
+        document.getElementById('timerModal').classList.add('open');
       });
-      document.getElementById('cancelTimerModal').addEventListener('click', () => timerModal.classList.remove('open'));
-      timerModal.addEventListener('click', (e) => {
-        if (e.target === timerModal) timerModal.classList.remove('open');
+      document.getElementById('preset2027Btn').addEventListener('click', () => {
+        document.getElementById('timerLabelInput').value = 'NIMCET 2027';
+        document.getElementById('timerDateInput').value = '2027-06-07T09:00';
       });
-      document.getElementById('saveTimerModal').addEventListener('click', () => {
-        const label = examLabelInput.value.trim() || 'NIMCET 2027';
-        const dt = examDateTimeInput.value;
-        if (!dt) {
-          showToast('Please select a target date & time');
-          return;
-        }
-        state.examLabel = label;
-        state.examDateTime = dt;
+      document.getElementById('preset2028Btn').addEventListener('click', () => {
+        document.getElementById('timerLabelInput').value = 'NIMCET 2028';
+        document.getElementById('timerDateInput').value = '2028-06-05T09:00';
+      });
+      document.getElementById('cancelTimerBtn').addEventListener('click', () => document.getElementById('timerModal').classList.remove('open'));
+      document.getElementById('saveTimerBtn').addEventListener('click', () => {
+        state.timerLabel = document.getElementById('timerLabelInput').value.trim() || 'NIMCET 2027';
+        state.timerTarget = document.getElementById('timerDateInput').value || '2027-06-07T09:00';
+        document.getElementById('timerModal').classList.remove('open');
         saveState();
         updateCountdown();
-        timerModal.classList.remove('open');
-        showToast('Exam timer updated');
+        showToast('Countdown updated!');
       });
 
-      // Export / Import JSON
       document.getElementById('exportBtn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'nimcet_2027_syllabus_backup.json';
-        document.body.appendChild(a);
+        a.download = 'nimcet-2027-tracker-backup.json';
         a.click();
-        a.remove();
         URL.revokeObjectURL(url);
-        showToast('Backup exported');
+        showToast('Backup exported!');
       });
 
-      const importFileEl = document.getElementById('importFile');
-      document.getElementById('importBtn').addEventListener('click', () => importFileEl.click());
-      importFileEl.addEventListener('change', (e) => {
+      document.getElementById('importInput').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!parsed || !Array.isArray(parsed.topics)) throw new Error('Invalid');
-            state = parsed;
+            const parsed = JSON.parse(reader.result);
+            if (!parsed.topics) throw new Error('Invalid');
+            state = Object.assign(createDefaultState(), parsed);
             saveState();
-            paceInputEl.value = state.pace || 2;
-            applyTheme();
             renderAll();
-            showToast('Backup imported successfully');
+            showToast('Backup imported!');
           } catch (err) {
-            showToast('Invalid JSON backup file');
+            showToast('Invalid JSON file');
           }
-          importFileEl.value = '';
         };
         reader.readAsText(file);
+        e.target.value = '';
       });
 
-      // Boot
-      paceInputEl.value = state.pace || 2;
-      applyTheme();
+      document.getElementById('resetBtn').addEventListener('click', () => document.getElementById('resetModal').classList.add('open'));
+      document.getElementById('cancelResetBtn').addEventListener('click', () => document.getElementById('resetModal').classList.remove('open'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        document.getElementById('resetModal').classList.remove('open');
+        renderAll();
+        showToast('Reset to defaults!');
+      });
+
+      document.getElementById('closeBookChaptersBtn').addEventListener('click', () => document.getElementById('bookChaptersModal').classList.remove('open'));
+      document.getElementById('doneBookChaptersBtn').addEventListener('click', () => document.getElementById('bookChaptersModal').classList.remove('open'));
+
       renderAll();
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
       setInterval(updateCountdown, 60000);
-      // Inject inline Web App Manifest for standalone Home Screen installation
-      try {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='192' y2='192' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='52' fill='url(%23g)'/%3E%3Cpath d='M126 61H67L102 96L67 131H126' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='138' cy='54' r='9.5' fill='%23a5f3fc'/%3E%3C/svg%3E";
-        const manifest = {
-          name: 'NIMCET 2027 Syllabus Tracker',
-          short_name: 'NIMCET Tracker',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#090d16',
-          theme_color: '#090d16',
-          icons: [{ src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' }]
-        };
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
-        document.head.appendChild(manifestLink);
-      } catch (err) {
-        // Ignore manifest errors in restricted previews
-      }
     })();
   </script>
 </body>
