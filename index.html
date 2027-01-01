@@ -387,34 +387,35 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span class="text-[11px] font-semibold" style="color: var(--text-muted);">Goal:</span>
-            <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
-              <button id="goalDecBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Decrease daily goal">&minus;</button>
-              <span id="goalValueTextMobile" class="px-1.5 text-xs font-extrabold tabular-nums" style="color: var(--text-soft);">3</span>
-              <button id="goalIncBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Increase daily goal">+</button>
+            <div class="inline-flex items-center gap-1 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
+              <button id="goalDecBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs">&minus;</button>
+              <span id="goalValueTextMobile" class="text-xs font-extrabold tabular-nums px-1.5" style="color: var(--text-soft);">3</span>
+              <button id="goalIncBtnMobile" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs">+</button>
             </div>
           </div>
         </div>
-        <div class="flex items-center gap-3 min-w-0 flex-1">
-          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0" id="streakBadge" style="background: rgba(251, 146, 60, 0.16); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35);">
-            <span>&#128293;</span>
-            <span id="streakText">0-day streak</span>
+
+        <div class="hidden sm:flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold" style="background: rgba(251, 146, 60, 0.16); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35);">
+          <span>&#128293;</span>
+          <span id="streakText">0-day streak</span>
+        </div>
+
+        <div class="flex-1 space-y-1.5 min-w-0">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span style="color: var(--text-muted);">Today's Goal</span>
+            <span id="dailyProgressText" class="tabular-nums font-bold" style="color: var(--sky);">0 / 3 classes</span>
           </div>
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold" style="color: var(--text-soft);">Today's Goal</span>
-              <span class="font-bold tabular-nums" id="dailyProgressText" style="color: var(--sky);">0 / 3 classes</span>
-            </div>
-            <div class="progress-track !h-2">
-              <div id="dailyBar" class="progress-fill" style="width: 0%;"></div>
-            </div>
+          <div class="progress-track !h-2">
+            <div id="dailyBar" class="progress-fill" style="width: 0%;"></div>
           </div>
         </div>
-        <div class="hidden sm:flex items-center gap-1.5 self-end sm:self-auto shrink-0">
-          <span class="text-[11px] font-semibold mr-1" style="color: var(--text-muted);">Goal:</span>
-          <div class="inline-flex items-center gap-0.5 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
-            <button id="goalDecBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Decrease daily goal">&minus;</button>
-            <span id="goalValueText" class="px-2 text-xs font-extrabold tabular-nums" style="color: var(--text-soft);">3</span>
-            <button id="goalIncBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs" title="Increase daily goal">+</button>
+
+        <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+          <span class="text-xs font-semibold" style="color: var(--text-muted);">Goal:</span>
+          <div class="inline-flex items-center gap-1 p-0.5 rounded-lg" style="background: rgba(15, 22, 35, 0.9); border: 1px solid var(--border);">
+            <button id="goalDecBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs">&minus;</button>
+            <span id="goalValueText" class="text-xs font-extrabold tabular-nums px-1.5" style="color: var(--text-soft);">3</span>
+            <button id="goalIncBtn" type="button" class="btn-ghost !px-2 !py-0.5 !border-0 text-xs">+</button>
           </div>
         </div>
       </div>
@@ -440,6 +441,7 @@
       <div class="glass-card p-3 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-row gap-2">
           <input id="searchInput" type="text" class="app-input flex-1 !py-2 text-sm" placeholder="Search chapter or topic..." />
+          <button id="sortDateBtn" type="button" class="btn-ghost shrink-0 !px-3 !py-2 text-xs whitespace-nowrap" title="Sort chapters chronologically by date">&#128197; Sort Date</button>
           <button id="addTopicBtn" type="button" class="btn-primary shrink-0 !px-3.5 !py-2 whitespace-nowrap">+ Add</button>
         </div>
         <div id="categoryChips" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -524,10 +526,10 @@
       <h3 id="topicModalTitle" class="text-lg font-bold" style="color: var(--text-soft);">Add Topic</h3>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Topic Name</label>
-          <input id="topicNameInput" type="text" class="app-input" placeholder="e.g. Vectors &amp; 3D Geometry" />
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Topic / Chapter Name</label>
+          <input id="topicNameInput" type="text" class="app-input" placeholder="e.g. Set Theory & Series Completion" />
         </div>
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Category</label>
             <select id="topicCatInput" class="app-input">
@@ -542,9 +544,19 @@
             <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Total Classes</label>
             <input id="topicTotalInput" type="number" min="0" class="app-input" placeholder="0" />
           </div>
-          <div>
+          <div class="col-span-2 sm:col-span-1">
             <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Position #</label>
             <input id="topicPosInput" type="number" min="1" class="app-input" placeholder="1" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">Start Date</label>
+            <input id="topicDateInput" type="date" class="app-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1" style="color: var(--text-muted);">End Date</label>
+            <input id="topicEndDateInput" type="date" class="app-input" />
           </div>
         </div>
       </div>
@@ -613,103 +625,121 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'nimcet_2027_tracker_v5_aurora';
+      const STORAGE_KEY = 'nimcet_2027_tracker_v10_exact_app';
 
-      const DEFAULT_BOOKS = [
-        { id: 'b1', title: 'Self Scorer Vol 1', author: 'UBD1960', category: 'Mathematics' },
-        { id: 'b2', title: 'Self Scorer Vol 2', author: 'UBD1960', category: 'Mathematics' },
-        { id: 'b3', title: 'R.D. Sharma Vol 1', author: 'Dhanpat Rai Publications', category: 'Mathematics' },
-        { id: 'b4', title: 'R.D. Sharma Vol 2', author: 'Dhanpat Rai Publications', category: 'Mathematics' },
-        { id: 'b5', title: 'M.L. Khanna Vol 1', author: 'S. Chand', category: 'Mathematics' },
-        { id: 'b6', title: 'M.L. Khanna Vol 2', author: 'S. Chand', category: 'Mathematics' },
-        { id: 'b8', title: 'TMH', author: 'Tata McGraw Hill', category: 'Mathematics' },
-        { id: 'b9', title: "Diwa's MCA Entrance Test", author: 'Dr. Mahendra Kumar', category: 'All-in-One' },
-        { id: 'b10', title: 'Quantitative Aptitude', author: 'Dr. R.S. Aggarwal', category: 'Reasoning' },
-        { id: 'b11', title: 'A Modern Approach to Verbal & Non-Verbal Reasoning', author: 'Dr. R.S. Aggarwal', category: 'Reasoning' },
-        { id: 'b12', title: 'Quantitative Aptitude (150+ Tricks)', author: 'Abhijit Guha (McGraw Hill)', category: 'Reasoning' },
-        { id: 'b13', title: 'A New Approach to Reasoning', author: 'B.S. & Indu Sijwali (Arihant)', category: 'Reasoning' },
-        { id: 'b14', title: 'Computer Fundamentals', author: 'Pradeep K. Sinha & Priti Sinha', category: 'Computer' },
-        { id: 'b15', title: 'Objective General English', author: 'R.S. Aggarwal & Vikas Aggarwal', category: 'English' }
+      const UNITS = [
+        { id: 'u1', title: 'Unit 1: Algebra & Trig Basics', range: 'Oct–Dec 2025', match: t => t.date && t.date < '2026-01-01' },
+        { id: 'u2', title: 'Unit 2: Series, Limits & Computer Basics', range: 'Jan 2026', match: t => t.date && t.date >= '2026-01-01' && t.date < '2026-01-27' },
+        { id: 'u3', title: 'Unit 3: Probability, Stats & Matrices', range: 'Jan–Feb 2026', match: t => t.date && t.date >= '2026-01-27' && t.date < '2026-02-16' },
+        { id: 'u4', title: 'Unit 4: Calculus & P&C', range: 'Feb–Apr 2026', match: t => t.date && t.date >= '2026-02-16' && t.date < '2026-04-07' },
+        { id: 'u5', title: 'Unit 5: Quadratic, Binomial & Reasoning', range: 'Apr–May 2026', match: t => t.date && t.date >= '2026-04-07' && t.date < '2026-06-01' },
+        { id: 'u6', title: 'Unit 6: Coordinate Geometry & AUC/DE', range: 'Jun–Sep 2026', match: t => t.date && t.date >= '2026-06-01' && t.date < '2026-10-01' },
+        { id: 'u7', title: 'Unit 7: Revision, Aptitude & Exam Prep', range: 'Oct–Dec 2026', match: t => t.date && t.date >= '2026-10-01' },
+        { id: 'u8', title: 'Unit 8: Upcoming / Undated Syllabus', range: 'TBD', match: t => !t.date }
       ];
 
-      const DEFAULT_TOPICS = [
-        { id: 't1', name: 'Set Theory & Series Completion', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't2', name: 'Relation', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't3', name: 'Function', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
-        { id: 't4', name: 'Progression (AP, GP, HP) & Problem on Age', category: 'Mathematics', totalClasses: 12, done: 0, note: '' },
-        { id: 't5', name: 'Test Paper Analysis & Problem on Number', category: 'Mixed / Test', totalClasses: 2, done: 0, note: '' },
-        { id: 't6', name: 'Logical Venn Diagram', category: 'Reasoning', totalClasses: 1, done: 0, note: '' },
-        { id: 't7', name: 'Trigonometry Ratio & Identities', category: 'Mathematics', totalClasses: 10, done: 0, note: '' },
-        { id: 't8', name: 'Inverse Trigonometry, Pipes & Cisterns, Time & Work', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
-        { id: 't9', name: 'Trigonometric Equations & Computer: Number System', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't10', name: 'Exponential Series & Computer: Boolean', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
-        { id: 't11', name: 'Logarithm Series', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
-        { id: 't12', name: 'Calculus: Limit & Computer Class Complements', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't13', name: 'Continuity & Differentiability & Signed/Unsigned Binary', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
-        { id: 't14', name: 'Probability & Statistics & Puzzle Test', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't15', name: 'Probability Distribution', category: 'Mathematics', totalClasses: 1, done: 0, note: '' },
-        { id: 't16', name: 'Poisson Distribution & Mathematical Expectation', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't17', name: 'Algebra: Matrix & Determinant', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't18', name: 'Floating Point Representation', category: 'Computer', totalClasses: 1, done: 0, note: '' },
-        { id: 't19', name: 'Logic Gates', category: 'Computer', totalClasses: 1, done: 0, note: '' },
-        { id: 't20', name: 'Differentiation, Partial Diff & Rate of Change', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
-        { id: 't21', name: 'Computer: Digital Logic (Codes)', category: 'Computer', totalClasses: 1, done: 0, note: '' },
-        { id: 't22', name: 'P&C, Coding-Decoding, Blood Relation & Ratio', category: 'Mathematics', totalClasses: 13, done: 0, note: '' },
-        { id: 't23', name: 'Direction Sense Test', category: 'Reasoning', totalClasses: 1, done: 0, note: '' },
-        { id: 't24', name: 'Tangent & Normal', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
-        { id: 't25', name: 'Calculus: Indefinite Integral', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
-        { id: 't26', name: 'Important Class: Digital Logic Flip-Flop', category: 'Computer', totalClasses: 1, done: 0, note: '' },
-        { id: 't27', name: 'Calculus: Definite Integral', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't28', name: 'Quadratic Equation', category: 'Mathematics', totalClasses: 7, done: 0, note: '' },
-        { id: 't29', name: 'Masterclass: Quadratic Equation', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
-        { id: 't30', name: 'Important Class: Normal Distribution', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't31', name: 'Binomial Theorem', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
-        { id: 't32', name: 'Coordinate Geometry: Straight Line', category: 'Mathematics', totalClasses: 14, done: 0, note: '' },
-        { id: 't33', name: 'Coordinate Geometry: Circle', category: 'Mathematics', totalClasses: 10, done: 0, note: '' },
-        { id: 't34', name: 'Coordinate Geometry: Parabola', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
-        { id: 't35', name: 'Coordinate Geometry: Ellipse', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
-        { id: 't36', name: 'Coordinate Geometry: Hyperbola', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't37', name: 'Complex Number', category: 'Mathematics', totalClasses: 6, done: 0, note: '' },
-        { id: 't38', name: 'Vectors', category: 'Mathematics', totalClasses: 8, done: 0, note: '' },
-        { id: 't39', name: '3D Geometry', category: 'Mathematics', totalClasses: 5, done: 0, note: '' },
-        { id: 't40', name: 'Differential Equations', category: 'Mathematics', totalClasses: 4, done: 0, note: '' },
-        { id: 't41', name: 'Area Under Curve', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
-        { id: 't42', name: 'Data Sufficiency & Non-Verbal / Mirror Images', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
-        { id: 't43', name: 'Seating Arrangement & Puzzles', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
-        { id: 't44', name: 'Input-Output & Alphanumeric Series', category: 'Reasoning', totalClasses: 0, done: 0, note: '' },
-        { id: 't45', name: 'Maxima & Minima', category: 'Mathematics', totalClasses: 3, done: 0, note: '' },
-        { id: 't46', name: 'Monotonicity (Increasing/Decreasing)', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't47', name: "Rolle's Theorem & LMVT", category: 'Mathematics', totalClasses: 1, done: 0, note: '' },
-        { id: 't48', name: 'Linear Inequalities & Graph', category: 'Mathematics', totalClasses: 2, done: 0, note: '' },
-        { id: 't49', name: 'Mathematical Logic / Truth Tables', category: 'Mathematics', totalClasses: 0, done: 0, note: '' },
-        { id: 't50', name: 'Syllogism & Statement-Conclusion', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
-        { id: 't51', name: 'Clock & Calendar', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
-        { id: 't52', name: 'Data Interpretation (DI)', category: 'Reasoning', totalClasses: 2, done: 0, note: '' },
-        { id: 't53', name: 'Computer Basics: Hardware, OS, Internet & Security', category: 'Computer', totalClasses: 0, done: 0, note: '' },
-        { id: 't54', name: 'CUET PG: Data Structures & Operating Systems', category: 'Computer', totalClasses: 1, done: 0, note: '' },
-        { id: 't55', name: 'General English: Reading Comprehension', category: 'English', totalClasses: 0, done: 0, note: '' },
-        { id: 't56', name: 'General English: Vocabulary & Idioms', category: 'English', totalClasses: 0, done: 0, note: '' },
-        { id: 't57', name: 'General English: Grammar & Error Spotting', category: 'English', totalClasses: 0, done: 0, note: '' },
-        { id: 't58', name: 'Revision: Set, Relation, Function & Trig', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
-        { id: 't59', name: 'Revision: Calculus (Limits to Diff)', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
-        { id: 't60', name: 'Revision: Binomial Theorem & Matrix (Rev #8)', category: 'Mixed / Test', totalClasses: 1, done: 0, note: '' },
-        { id: 't61', name: 'Revision: P&C, Probability & Statistics', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
-        { id: 't62', name: 'Revision: Coordinate Geometry', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
-        { id: 't63', name: 'Revision: Vectors & 3D Geometry', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' },
-        { id: 't64', name: 'Revision: Integral Calculus (Rev #17-#19)', category: 'Mixed / Test', totalClasses: 3, done: 0, note: '' }
-      ];
+      function getTopicTags(t) {
+        const tags = new Set([t.category]);
+        const name = (t.name || '').toLowerCase();
+        if (name.includes('computer') || name.includes('boolean') || name.includes('binary') || name.includes('complement') || name.includes('logic') || name.includes('number system') || name.includes('floating') || name.includes('flip-flop') || name.includes('data structure')) {
+          tags.add('Computer');
+        }
+        if (name.includes('series completion') || name.includes('venn') || name.includes('puzzle') || name.includes('coding') || name.includes('blood rel') || name.includes('syllogism') || name.includes('direction') || name.includes('clock') || name.includes('calendar') || name.includes('train') || name.includes('pipes') || name.includes('time & work') || name.includes('ratio') || name.includes('problem on age') || name.includes('problem on number') || name.includes('data interpretation')) {
+          tags.add('Reasoning');
+        }
+        if (name.includes('verbal') || name.includes('english') || name.includes('grammar') || name.includes('comprehension') || name.includes('vocabulary')) {
+          tags.add('English');
+        }
+        return Array.from(tags);
+      }
+
+      const TAG_STYLES = {
+        'Mathematics': 'background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);',
+        'Computer': 'background: rgba(52,211,153,0.14); color: #34d399; border: 1px solid rgba(52,211,153,0.32);',
+        'Reasoning': 'background: rgba(251,146,60,0.14); color: #fb923c; border: 1px solid rgba(251,146,60,0.32);',
+        'English': 'background: rgba(244,114,182,0.14); color: #f472b6; border: 1px solid rgba(244,114,182,0.32);',
+        'Mixed / Test': 'background: rgba(129,140,248,0.16); color: #a5b4fc; border: 1px solid rgba(129,140,248,0.34);'
+      };
 
       function createDefaultState() {
         return {
-          topics: JSON.parse(JSON.stringify(DEFAULT_TOPICS)),
-          books: JSON.parse(JSON.stringify(DEFAULT_BOOKS)),
+          timerLabel: 'NIMCET 2027',
+          timerTarget: '2027-06-07T09:00',
+          dailyGoal: 3,
+          studyLog: {},
           completedBookIds: [],
           chapterBooks: {},
           completedChapterBooks: {},
-          dailyGoal: 3,
-          studyLog: {},
-          timerLabel: 'NIMCET 2027',
-          timerTarget: '2027-06-07T09:00'
+          books: [
+            { id: 'b1', title: 'R.D. Sharma Objective Vol 1', author: 'R.D. Sharma', category: 'Mathematics' },
+            { id: 'b2', title: 'R.D. Sharma Objective Vol 2', author: 'R.D. Sharma', category: 'Mathematics' },
+            { id: 'b3', title: 'Self Scorer (Errorless) Vol 1', author: 'UBD1960', category: 'Mathematics' },
+            { id: 'b4', title: 'Self Scorer (Errorless) Vol 2', author: 'UBD1960', category: 'Mathematics' },
+            { id: 'b5', title: 'Arihant MCA Entrance Prep', author: 'Amit M. Agarwal', category: 'All-in-One' },
+            { id: 'b6', title: 'NIMCET Previous Year Papers', author: 'PYQ Archive', category: 'All-in-One' },
+            { id: 'b7', title: 'A Modern Approach to Verbal & Non-Verbal Reasoning', author: 'R.S. Aggarwal', category: 'Reasoning' },
+            { id: 'b8', title: 'Quantitative Aptitude', author: 'R.S. Aggarwal', category: 'Reasoning' },
+            { id: 'b9', title: 'Computer Fundamentals', author: 'P.K. Sinha', category: 'Computer' },
+            { id: 'b10', title: 'Digital Logic & Computer Design', author: 'Morris Mano', category: 'Computer' },
+            { id: 'b11', title: 'Objective Computer Awareness', author: 'Arihant', category: 'Computer' },
+            { id: 'b12', title: 'Word Power Made Easy', author: 'Norman Lewis', category: 'English' },
+            { id: 'b13', title: 'High School English Grammar', author: 'Wren & Martin', category: 'English' },
+            { id: 'b14', title: 'Objective General English', author: 'S.P. Bakshi', category: 'English' }
+          ],
+          topics: [
+            { id: 't1', name: 'ALGEBRA | SET THEORY (CLASS #1–#7) & REASONING: SERIES COMPLETION', category: 'Mathematics', date: '2025-10-09', endDate: '2025-10-16', totalClasses: 7, done: 0, note: '2025/10/09–13: Set Theory #1–#4\n2025/10/14: Reasoning Series Completion & Set Theory #5\n2025/10/15: Reasoning Series Completion #2 & Set Theory #6\n2025/10/16: Set Theory #7' },
+            { id: 't2', name: 'RELATION | CLASS #1–#2', category: 'Mathematics', date: '2025-10-27', endDate: '2025-10-28', totalClasses: 2, done: 0, note: '2025/10/27: Relation Class #1\n2025/10/28: Relation Class #2' },
+            { id: 't3', name: 'TEST PAPER STRATEGY, ANALYSIS & APTITUDE: PROBLEM ON NUMBER', category: 'Mixed / Test', date: '2025-10-30', endDate: '2025-10-31', totalClasses: 2, done: 0, note: '' },
+            { id: 't4', name: 'FUNCTION | CLASS #1–#4', category: 'Mathematics', date: '2025-11-03', endDate: '2025-11-07', totalClasses: 4, done: 0, note: '' },
+            { id: 't5', name: 'Progression (SEQUENCE & SERIES) AP,GP,HP | CLASS #1–#12 & PROBLEM ON AGE', category: 'Mathematics', date: '2025-11-10', endDate: '2025-12-03', totalClasses: 12, done: 0, note: '2025/11/19: Class #6\n2025/12/01: Class #11 & Problem on Age' },
+            { id: 't6', name: 'REASONING: LOGICAL VENN DIAGRAM', category: 'Reasoning', date: '2025-12-05', endDate: '2025-12-05', totalClasses: 1, done: 0, note: '' },
+            { id: 't7', name: 'TRIGONOMETRY | RATIO & IDENTITIES | CLASS #1–#10', category: 'Mathematics', date: '2025-12-08', endDate: '2025-12-23', totalClasses: 10, done: 0, note: '' },
+            { id: 't8', name: 'INVERSE TRIGONOMETRY | CLASS #1–#4 & PIPES & CISTERNS, TIME & WORK', category: 'Mathematics', date: '2025-12-25', endDate: '2025-12-31', totalClasses: 4, done: 0, note: '2025/12/26: Inverse Trig #2 & Time & Work\n2025/12/29: Inverse Trig #3 & Pipes & Cisterns' },
+            { id: 't9', name: 'COMPUTER: NUMBER SYSTEM | TRIGONOMETRIC EQUATION CLASS #1–#2', category: 'Mathematics', date: '2026-01-02', endDate: '2026-01-07', totalClasses: 4, done: 0, note: '2026/01/02: Computer Number System | Exponential Series #1\n2026/01/05: Computer Number System #2 | Trigonometric Equations #1\n2026/01/05: Trigonometric Equation #1\n2026/01/07: Computer Number System #3 | Trigonometric Equation #2' },
+            { id: 't10', name: 'EXPONENTIAL SERIES, LOGARITHM SERIES & COMPUTER BOOLEAN (#4–#5)', category: 'Mathematics', date: '2026-01-08', endDate: '2026-01-12', totalClasses: 4, done: 0, note: '2026/01/08: Exponential Series #1\n2026/01/09: Computer #4 Boolean & Exponential Series #2\n2026/01/10: Logarithm Series #1 & Exponential Series #3\n2026/01/12: Computer #5 Boolean & Logarithm Series #2' },
+            { id: 't11', name: 'CALCULUS: LIMIT CLASS #1–#7 & COMPUTER CLASS #6–#7', category: 'Mathematics', date: '2026-01-13', endDate: '2026-01-21', totalClasses: 7, done: 0, note: '2026/01/13: Limit #1 & Log Series #3\n2026/01/16: Computer #6 Complements & Limit #5\n2026/01/19: Computer #7 Signed & Unsigned Binary & Continuity\n2026/01/21: Limit #7 & MAHCET Form Filling Process' },
+            { id: 't12', name: 'CONTINUITY & DIFFERENTIABILITY CLASS #1–#5', category: 'Mathematics', date: '2026-01-22', endDate: '2026-02-03', totalClasses: 6, done: 0, note: '' },
+            { id: 't13', name: 'PROBABILITY, STATISTICS (#1–#8), PUZZLE & POISSON DISTRIBUTION', category: 'Mathematics', date: '2026-01-27', endDate: '2026-02-06', totalClasses: 9, done: 0, note: 'Includes Probability #1–#6, Statistics #1–#8, Puzzle #1–#2, Probability Distribution #1 & Poisson Distribution (2026/02/06).' },
+            { id: 't14', name: 'ALGEBRA: MATRIX (#1–#5) & DETERMINANT (#1–#3)', category: 'Mathematics', date: '2026-02-07', endDate: '2026-02-13', totalClasses: 7, done: 0, note: '' },
+            { id: 't15', name: 'FLOATING POINT REPRESENTATION', category: 'Computer', date: '2026-02-09', endDate: '2026-02-09', totalClasses: 1, done: 0, note: '' },
+            { id: 't16', name: 'LOGIC GATES CLASS #1', category: 'Computer', date: '2026-02-16', endDate: '2026-02-16', totalClasses: 1, done: 0, note: '' },
+            { id: 't17', name: 'CALCULUS: DIFFERENTIATION (#2–#5), QUADRATIC (#1–#2), PUZZLE #2 & P&C #1', category: 'Mathematics', date: '2026-02-16', endDate: '2026-02-20', totalClasses: 4, done: 0, note: '2026/02/17: Quadratic #1 | Differentiation #3 | Puzzle Class #2' },
+            { id: 't18', name: 'COMPUTER: DIGITAL LOGIC (CODES) CLASS #9', category: 'Computer', date: '2026-02-20', endDate: '2026-02-20', totalClasses: 1, done: 0, note: '' },
+            { id: 't19', name: 'P & C CLASS #2–#3 | CALCULUS TANGENT NORMAL CLASS #1–#2', category: 'Mathematics', date: '2026-02-21', endDate: '2026-02-23', totalClasses: 2, done: 0, note: '' },
+            { id: 't20', name: 'CALCULUS INDEFINITE INTEGRAL CLASS #1–#6 | TANGENT #3 | P & C #4', category: 'Mathematics', date: '2026-02-25', endDate: '2026-03-05', totalClasses: 6, done: 0, note: '' },
+            { id: 't21', name: 'IMPORTANT CLASS FLIP FLOP (DIGITAL LOGIC)', category: 'Computer', date: '2026-03-06', endDate: '2026-03-06', totalClasses: 1, done: 0, note: '' },
+            { id: 't22', name: 'CALCULUS DEFINITE INTEGRAL CLASS #1–#7 & P & C CLASS #5', category: 'Mathematics', date: '2026-03-07', endDate: '2026-03-18', totalClasses: 7, done: 0, note: 'Includes CUET PG 2026 Paper Analysis (Mar 12) & OBC/EWS Proforma (Mar 14).' },
+            { id: 't23', name: 'P & C CLASS #6–#13 | CODING-DECODING | BLOOD RELATION | RATIO & PROPORTION', category: 'Mathematics', date: '2026-03-19', endDate: '2026-04-06', totalClasses: 8, done: 0, note: 'Includes MAH-MCA-CET 2026 Paper (Apr 2) & Pre FT Paper Solving Technique, Ratio Proportion, Quanta, Verbal & Computer Important Topics (Apr 3).' },
+            { id: 't24', name: 'QUADRATIC EQUATION CLASS #1–#7', category: 'Mathematics', date: '2026-04-07', endDate: '2026-04-22', totalClasses: 7, done: 0, note: '' },
+            { id: 't25', name: 'NORMAL DISTRIBUTION & INCREASING DECREASING', category: 'Mathematics', date: '2026-04-13', endDate: '2026-04-17', totalClasses: 4, done: 0, note: '' },
+            { id: 't26', name: 'MASTERCLASS #2–#4 (QUADRATIC EQUATION) & CUET PG 2026 IMPORTANT DETAIL', category: 'Mathematics', date: '2026-04-24', endDate: '2026-05-02', totalClasses: 4, done: 0, note: '' },
+            { id: 't27', name: 'CALCULUS: MAXIMA & MINIMA CLASS #1–#3', category: 'Mathematics', date: '2026-04-29', endDate: '2026-05-07', totalClasses: 3, done: 0, note: '' },
+            { id: 't28', name: 'BINOMIAL THEOREM CLASS #1–#6 | PIPES & CISTERNS & MVT', category: 'Mathematics', date: '2026-05-08', endDate: '2026-05-15', totalClasses: 6, done: 0, note: 'Includes Rolle’s & Lagrange’s Mean Value Theorem (May 11).' },
+            { id: 't29', name: 'SYLLOGISM (LOGIC) REASONING CLASS #1–#2', category: 'Reasoning', date: '2026-05-18', endDate: '2026-05-19', totalClasses: 2, done: 0, note: '' },
+            { id: 't30', name: 'PROPERTIES OF TRIANGLE CLASS #1–#4 & DIRECTION SENSE TEST', category: 'Mathematics', date: '2026-05-19', endDate: '2026-05-27', totalClasses: 4, done: 0, note: '' },
+            { id: 't31', name: 'Real Function Class #1–#6', category: 'Mathematics', date: '2026-05-28', endDate: '2026-06-12', totalClasses: 6, done: 0, note: '' },
+            { id: 't32', name: 'CO-ORDINATE: STRAIGHT LINE CLASS #1–#14', category: 'Mathematics', date: '2026-06-13', endDate: '2026-07-10', totalClasses: 14, done: 0, note: '2026/07/04: Straight Line Class #10' },
+            { id: 't33', name: 'CO-ORDINATE: CIRCLE CLASS #1–#10', category: 'Mathematics', date: '2026-07-13', endDate: '2026-07-18', totalClasses: 10, done: 0, note: '' },
+            { id: 't34', name: 'CO-ORDINATE: PARABOLA CLASS #1–#5', category: 'Mathematics', date: '2026-07-20', endDate: '2026-07-22', totalClasses: 5, done: 0, note: '' },
+            { id: 't35', name: 'CO-ORDINATE: ELLIPSE CLASS #1–#5', category: 'Mathematics', date: '2026-07-23', endDate: '2026-07-25', totalClasses: 5, done: 0, note: '' },
+            { id: 't36', name: 'CO-ORDINATE: HYPERBOLA + RH CLASS #1–#2', category: 'Mathematics', date: '2026-07-28', endDate: '2026-07-29', totalClasses: 2, done: 0, note: '' },
+            { id: 't37', name: 'Very Important Class of Study Plan, Pre Capsule Test for Old & New Joiner Students', category: 'Mixed / Test', date: '2026-07-30', endDate: '2026-07-30', totalClasses: 1, done: 0, note: '' },
+            { id: 't38', name: 'TRIGONOMETRY: HEIGHTS & DISTANCE CLASS #1–#4', category: 'Mathematics', date: '2026-08-03', endDate: '2026-08-07', totalClasses: 4, done: 0, note: '' },
+            { id: 't39', name: 'CALCULUS: AREA UNDER THE CURVE CLASS #1–#8', category: 'Mathematics', date: '2026-08-10', endDate: '2026-09-01', totalClasses: 8, done: 0, note: '' },
+            { id: 't40', name: 'APTITUDE + REASONING: LOGARITHM | AVERAGE | INSERTING MISSING CHARACTER', category: 'Reasoning', date: '2026-08-14', endDate: '2026-08-14', totalClasses: 1, done: 0, note: '' },
+            { id: 't41', name: 'DIFFERENTIAL EQUATION CLASS #1–#5', category: 'Mathematics', date: '2026-09-02', endDate: '2026-09-23', totalClasses: 5, done: 0, note: '' },
+            { id: 't42', name: 'APTITUDE: SIMPLE INTEREST, COMPOUND INTEREST (C.I.) & PROFIT & LOSS', category: 'Reasoning', date: '2026-09-23', endDate: '2026-09-28', totalClasses: 3, done: 0, note: '' },
+            { id: 't43', name: 'APTITUDE: PROBLEMS ON TRAIN & REVISION CLASSES', category: 'Reasoning', date: '2026-10-02', endDate: '2026-10-02', totalClasses: 1, done: 0, note: '' },
+            { id: 't44', name: 'REVISION Class 1–2 & 11: Set Relation Function', category: 'Mathematics', date: '2026-10-08', endDate: '2026-11-21', totalClasses: 3, done: 0, note: '' },
+            { id: 't45', name: 'REVISION Class 3–4: PROGRESSION & DATA INTERPRETATION', category: 'Mathematics', date: '2026-10-16', endDate: '2026-10-28', totalClasses: 4, done: 0, note: 'Includes Tabulation, Bar Graph, Pie Charts & Line Graphs.' },
+            { id: 't46', name: 'REVISION CLASS #5–#10: QUADRATIC, BINOMIAL & MATRIX', category: 'Mathematics', date: '2026-10-27', endDate: '2026-11-18', totalClasses: 6, done: 0, note: '' },
+            { id: 't47', name: 'ARITHMETIC REASONING CLASS #1', category: 'Reasoning', date: '2026-11-04', endDate: '2026-11-04', totalClasses: 1, done: 0, note: '' },
+            { id: 't48', name: 'REVISION CLASS #12–#16: DIFFERENTIAL CALCULUS CLASS #1–#5', category: 'Mathematics', date: '2026-11-24', endDate: '2026-12-03', totalClasses: 5, done: 0, note: '' },
+            { id: 't49', name: 'LOGICAL REASONING: CLOCKS (#1–#2), CALENDAR & ANALOGY', category: 'Reasoning', date: '2026-12-07', endDate: '2026-12-17', totalClasses: 4, done: 0, note: '' },
+            { id: 't50', name: 'IMPORTANT CLASS: CUET PG -DS & OS CLASSES', category: 'Computer', date: '2026-12-16', endDate: '2026-12-16', totalClasses: 1, done: 0, note: '' },
+            { id: 't51', name: 'REVISION CLASS #17–#19: INTEGRAL CALCULUS | NUMBER RANKING & TIME SEQUENCE TEST', category: 'Mathematics', date: '2026-12-18', endDate: '2026-12-24', totalClasses: 3, done: 0, note: '2026/12/18: Rev #17 Integral #1\n2026/12/22: Rev #18 Integral #2 | Number Ranking & Time Sequence Test\n2026/12/24: Rev #19 Integral #3' },
+            { id: 't52', name: 'CUET PG 2027 FORM FILLING PROCESS', category: 'Mixed / Test', date: '2026-12-28', endDate: '2026-12-28', totalClasses: 1, done: 0, note: 'Duration: 01:25:40.' }
+          ]
         };
       }
 
@@ -740,6 +770,7 @@
       let editingTopicId = null;
       const openBooksDrawers = new Set();
       const openNoteDrawers = new Set();
+      const collapsedUnits = new Set();
       let toastTimer = null;
 
       function saveState() {
@@ -902,8 +933,9 @@
       function renderTopics() {
         const q = searchQuery.trim().toLowerCase();
         const filtered = state.topics.filter(t => {
-          const catOk = selectedCategory === 'All' || t.category === selectedCategory;
-          const qOk = !q || t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+          const tags = getTopicTags(t);
+          const catOk = selectedCategory === 'All' || tags.includes(selectedCategory);
+          const qOk = !q || t.name.toLowerCase().includes(q) || tags.some(tag => tag.toLowerCase().includes(q));
           const total = Number(t.totalClasses) || 0;
           const done = Math.min(Number(t.done) || 0, total);
           let statusOk = true;
@@ -922,7 +954,7 @@
           return;
         }
 
-        listEl.innerHTML = filtered.map((t) => {
+        const renderTopicCard = (t) => {
           const realIdx = state.topics.findIndex(x => x.id === t.id);
           const total = Number(t.totalClasses) || 0;
           const done = Math.min(Number(t.done) || 0, total);
@@ -932,6 +964,7 @@
           const completedInTopic = topicBooks.filter(b => chapterDoneSet.has(b.id)).length;
           const isBooksOpen = openBooksDrawers.has(t.id);
           const isNoteOpen = openNoteDrawers.has(t.id);
+          const tags = getTopicTags(t);
 
           return `
             <div class="glass-card p-3.5 sm:p-5 space-y-3 ${t.needsRevision ? 'revision-alert' : ''}">
@@ -946,8 +979,9 @@
                   </div>
                   <div class="min-w-0 flex-1">
                     <h3 class="text-base sm:text-lg font-extrabold leading-snug" style="color: ${t.needsRevision ? '#fff1f2' : 'var(--text-soft)'};">${escapeHtml(t.name)}</h3>
-                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                      <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background: rgba(56,189,248,0.14); color: var(--sky); border: 1px solid rgba(56,189,248,0.28);">${escapeHtml(t.category)}</span>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                      ${tags.map(tag => `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="${TAG_STYLES[tag] || TAG_STYLES['Mixed / Test']}">${escapeHtml(tag)}</span>`).join('')}
+                      ${t.date ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums" style="background: rgba(129,140,248,0.16); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.3);">&#128197; ${escapeHtml(t.date)}${t.endDate && t.endDate !== t.date ? ` &rarr; ${escapeHtml(t.endDate)}` : ''}</span>` : ''}
                       ${t.needsRevision ? `<span class="revision-badge text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">&#9888; Needs Revision</span>` : ''}
                       ${total > 0 && done >= total ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background: rgba(52,211,153,0.14); color: var(--emerald);">&#10003; Done</span>` : ''}
                       ${completedInTopic > 0 ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: rgba(52,211,153,0.14); color: var(--emerald);">&#128214; ${completedInTopic}/${topicBooks.length} chapter books</span>` : ''}
@@ -1023,7 +1057,40 @@
               </div>
             </div>
           `;
-        }).join('');
+        };
+
+        const htmlParts = [];
+        UNITS.forEach(u => {
+          const items = filtered.filter(u.match);
+          if (items.length === 0) return;
+          const uTotal = items.reduce((s, t) => s + (Number(t.totalClasses) || 0), 0);
+          const uDone = items.reduce((s, t) => s + Math.min(Number(t.done) || 0, Number(t.totalClasses) || 0), 0);
+          const uPct = uTotal > 0 ? Math.round((uDone / uTotal) * 100) : 0;
+          const isCollapsed = collapsedUnits.has(u.id);
+          htmlParts.push(`
+            <div class="space-y-3">
+              <button type="button" data-action="toggle-unit" data-unit-id="${u.id}" class="w-full glass-card !rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left transition hover:border-sky-400/50 cursor-pointer" style="background: rgba(15, 22, 35, 0.92);">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg shrink-0" style="background: rgba(56,189,248,0.16); color: var(--sky);">${isCollapsed ? '&#9654;' : '&#9660;'}</span>
+                  <div class="min-w-0">
+                    <div class="text-sm sm:text-base font-extrabold truncate" style="color: var(--text-soft);">${u.title}</div>
+                    <div class="text-[11px] font-medium" style="color: var(--text-muted);">${u.range} &bull; ${items.length} ${items.length === 1 ? 'topic' : 'topics'}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-extrabold tabular-nums" style="color: ${uPct === 100 && uTotal > 0 ? 'var(--emerald)' : 'var(--sky)'};">${uDone}/${uTotal}</span>
+                  <div class="w-14 sm:w-20 progress-track !h-1.5 hidden sm:block">
+                    <div class="progress-fill" style="width: ${uPct}%;"></div>
+                  </div>
+                </div>
+              </button>
+              <div class="${isCollapsed ? 'hidden' : 'space-y-3'}">
+                ${items.map(renderTopicCard).join('')}
+              </div>
+            </div>
+          `);
+        });
+        listEl.innerHTML = htmlParts.join('');
       }
 
       function renderBooks() {
@@ -1127,6 +1194,8 @@
         const titleEl = document.getElementById('topicModalTitle');
         const nameIn = document.getElementById('topicNameInput');
         const catIn = document.getElementById('topicCatInput');
+        const dateIn = document.getElementById('topicDateInput');
+        const endDateIn = document.getElementById('topicEndDateInput');
         const totalIn = document.getElementById('topicTotalInput');
         const posIn = document.getElementById('topicPosInput');
         if (editingTopicId) {
@@ -1135,12 +1204,16 @@
           titleEl.textContent = 'Edit Topic';
           nameIn.value = t ? t.name : '';
           catIn.value = t ? t.category : 'Mathematics';
+          dateIn.value = t && t.date ? t.date : '';
+          endDateIn.value = t && t.endDate ? t.endDate : '';
           totalIn.value = t ? (Number(t.totalClasses) || 0) : 0;
           posIn.value = idx >= 0 ? idx + 1 : state.topics.length;
         } else {
           titleEl.textContent = 'Add Topic';
           nameIn.value = '';
           catIn.value = 'Mathematics';
+          dateIn.value = '';
+          endDateIn.value = '';
           totalIn.value = 0;
           posIn.value = state.topics.length + 1;
         }
@@ -1172,6 +1245,16 @@
       document.getElementById('tabChaptersBtn').addEventListener('click', () => switchTab('chapters'));
       document.getElementById('tabBooksBtn').addEventListener('click', () => switchTab('books'));
       document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderTopics(); });
+      document.getElementById('sortDateBtn').addEventListener('click', () => {
+        state.topics.sort((a, b) => {
+          const da = a.date || '9999-99-99';
+          const db = b.date || '9999-99-99';
+          return da.localeCompare(db);
+        });
+        saveState();
+        renderTopics();
+        showToast('Sorted chronologically by date!');
+      });
       document.getElementById('bookSearchInput').addEventListener('input', e => { bookSearchQuery = e.target.value; renderBooks(); });
 
       document.getElementById('categoryChips').addEventListener('click', e => {
@@ -1248,11 +1331,15 @@
           if (t.done !== prevDone) {
             const todayKey = getTodayKey(0);
             if (!state.studyLog) state.studyLog = {};
-            const delta = t.done - prevDone;
-            state.studyLog[todayKey] = Math.max(0, (Number(state.studyLog[todayKey]) || 0) + delta);
+            state.studyLog[todayKey] = Math.max(0, (Number(state.studyLog[todayKey]) || 0) + (action === 'inc' ? 1 : -1));
           }
           saveState();
           renderAll();
+        } else if (action === 'toggle-unit') {
+          const unitId = btn.dataset.unitId;
+          if (collapsedUnits.has(unitId)) collapsedUnits.delete(unitId);
+          else collapsedUnits.add(unitId);
+          renderTopics();
         } else if (action === 'toggle-books') {
           if (openBooksDrawers.has(id)) openBooksDrawers.delete(id);
           else openBooksDrawers.add(id);
@@ -1361,6 +1448,8 @@
       document.getElementById('saveTopicBtn').addEventListener('click', () => {
         const name = document.getElementById('topicNameInput').value.trim();
         const category = document.getElementById('topicCatInput').value;
+        const date = document.getElementById('topicDateInput').value || '';
+        const endDate = document.getElementById('topicEndDateInput').value || '';
         const totalClasses = Math.max(0, parseInt(document.getElementById('topicTotalInput').value, 10) || 0);
         const rawPos = parseInt(document.getElementById('topicPosInput').value, 10);
         if (!name) { showToast('Enter a topic name'); return; }
@@ -1370,6 +1459,8 @@
             const t = state.topics[idx];
             t.name = name;
             t.category = category;
+            t.date = date;
+            t.endDate = endDate;
             t.totalClasses = totalClasses;
             if (t.done > totalClasses) t.done = totalClasses;
             const targetIdx = isNaN(rawPos) ? idx : Math.max(0, Math.min(state.topics.length - 1, rawPos - 1));
@@ -1380,7 +1471,7 @@
           }
           showToast('Topic updated!');
         } else {
-          const newTopic = { id: 't_' + Date.now(), name, category, totalClasses, done: 0, note: '' };
+          const newTopic = { id: 't_' + Date.now(), name, category, date, endDate, totalClasses, done: 0, note: '' };
           const insertIdx = isNaN(rawPos) ? state.topics.length : Math.max(0, Math.min(state.topics.length, rawPos - 1));
           state.topics.splice(insertIdx, 0, newTopic);
           showToast(`Topic added at #${insertIdx + 1}!`);
